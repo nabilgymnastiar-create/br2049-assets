@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blade Runner 2049 — Analisis AI, IoT &amp; Cloud | Kelompok 6 STPN</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (Mandiri untuk GitHub Pages, tanpa build tool) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5EFE6',
+            paper: '#FFFDF9',
+            sand: '#E4D7C5',
+            amberdeep: '#C2410C',
+            amberdesert: '#D97706',
+            charcoal: '#18181B',
+            joicyan: '#0E7490'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Styles Inline (Digabung dari Styles.html) -->
+  <style>
+  /* =====================================================================
+     BLADE RUNNER 2049 — EDITORIAL MAGAZINE DESIGN SYSTEM
+     Politeknik Agraria STPN • Literasi Digital • Kelompok 6
+     ===================================================================== */
+  :root {
+    --bg-cream: #F5EFE6;
+    --bg-cream-deep: #EDE3D4;
+    --surface-card: #FFFDF9;
+    --border-warm: #E4D7C5;
+    --border-strong: #D4C2AA;
+    --accent-amber: #C2410C;
+    --accent-amber-bright: #D97706;
+    --accent-charcoal: #18181B;
+    --accent-cyan: #0E7490;
+    --accent-cyan-soft: #ECFEFF;
+    --text-primary: #18181B;
+    --text-body: #27272A;
+    --text-muted: #52525B;
+    --status-green-bg: #DCFCE7;
+    --status-green-text: #166534;
+    --status-green-border: #86EFAC;
+    --status-amber-bg: #FEF3C7;
+    --status-amber-text: #92400E;
+    --status-amber-border: #FCD34D;
+    --status-red-bg: #FEE2E2;
+    --status-red-text: #991B1B;
+    --status-red-border: #FCA5A5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-cream);
+    color: var(--text-body);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-cream);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 88% 24%, rgba(14, 116, 144, 0.05) 0%, transparent 38%),
+      linear-gradient(rgba(24, 24, 27, 0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24, 24, 27, 0.024) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    color: var(--text-body);
+    line-height: 1.65;
+    font-size: 15.5px;
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Scroll Offset untuk Sticky Navbar */
+  section[id],
+  div[id^="bagian-"] {
+    scroll-margin-top: 84px;
+  }
+
+  /* =====================================================================
+     READING PROGRESS BAR & STICKY NAVBAR
+     ===================================================================== */
+  #reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #C2410C 0%, #D97706 60%, #0E7490 100%);
+    z-index: 100;
+    transition: width 80ms linear;
+  }
+
+  .nav-editorial {
+    background: rgba(245, 239, 230, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-warm);
+  }
+
+  .nav-link {
+    position: relative;
+    color: #3F3F46;
+    transition: color 180ms ease;
+    white-space: nowrap;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 999px;
+    background: #C2410C;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: #C2410C;
+  }
+
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+
+  /* =====================================================================
+     EDITORIAL SURFACES & CARDS
+     ===================================================================== */
+  .editorial-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 10px 28px -18px rgba(24, 24, 27, 0.16);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .editorial-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: #D4B596;
+    box-shadow: 0 4px 10px rgba(24, 24, 27, 0.05), 0 18px 34px -18px rgba(194, 65, 12, 0.22);
+  }
+
+  /* Bingkai Garis Teknis Tipis (Editorial Circuit Border) */
+  .circuit-frame {
+    position: relative;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 12px 32px -20px rgba(24, 24, 27, 0.22);
+  }
+
+  .circuit-frame::before,
+  .circuit-frame::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .circuit-frame::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2.5px solid #C2410C;
+    border-left: 2.5px solid #C2410C;
+  }
+
+  .circuit-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2.5px solid #0E7490;
+    border-right: 2.5px solid #0E7490;
+  }
+
+  /* =====================================================================
+     HERO PARTIAL BACKGROUND IMAGE (40-45% SISI KANAN + GRADIENT MASK)
+     ===================================================================== */
+  .hero-editorial {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 22px 48px -28px rgba(24, 24, 27, 0.24);
+  }
+
+  .hero-bg-wrap {
+    position: relative;
+    width: 100%;
+    height: 185px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-warm);
+  }
+
+  .hero-bg-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 28%;
+    display: block;
+    filter: contrast(1.04) saturate(1.05);
+  }
+
+  .hero-bg-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(24, 24, 27, 0.14) 0%,
+      rgba(245, 239, 230, 0.55) 68%,
+      #FFFDF9 100%
+    );
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-bg-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: auto;
+      width: 44%;
+      height: auto;
+      border-bottom: none;
+      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .hero-bg-wrap img {
+      object-position: 66% 24%;
+    }
+
+    .hero-bg-mask {
+      background: linear-gradient(
+        to right,
+        #F5EFE6 0%,
+        rgba(245, 239, 230, 0.85) 18%,
+        rgba(245, 239, 230, 0.48) 46%,
+        rgba(24, 24, 27, 0.18) 100%
+      );
+    }
+
+    .hero-content-col {
+      width: 64%;
+      position: relative;
+      z-index: 10;
+    }
+  }
+
+  /* =====================================================================
+     SECTION DIVIDER (PARTIAL 35-40% + DIAGONAL CLIP-PATH)
+     ===================================================================== */
+  .section-divider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #FFFDF9;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 12px 28px -20px rgba(24, 24, 27, 0.22);
+    min-height: 152px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .section-divider::before {
+    top: -1px;
+    left: -1px;
+    border-top: 3px solid #C2410C;
+    border-left: 3px solid #C2410C;
+  }
+
+  .section-divider::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 3px solid #0E7490;
+    border-right: 3px solid #0E7490;
+  }
+
+  .divider-media {
+    position: relative;
+    width: 100%;
+    height: 112px;
+    overflow: hidden;
+  }
+
+  .divider-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 30%;
+    display: block;
+    filter: contrast(1.06) saturate(1.05);
+  }
+
+  .divider-media-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(24, 24, 27, 0.16) 0%,
+      rgba(245, 239, 230, 0.45) 62%,
+      #FFFDF9 100%
+    );
+  }
+
+  .divider-accent-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #C2410C 0%, #D97706 65%, #0E7490 100%);
+    z-index: 15;
+  }
+
+  @media (min-width: 768px) {
+    .divider-media {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 40%;
+      height: auto;
+      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .divider-media-mask {
+      background: linear-gradient(
+        to right,
+        rgba(245, 239, 230, 0.88) 0%,
+        rgba(24, 24, 27, 0.24) 48%,
+        rgba(24, 24, 27, 0.42) 100%
+      );
+    }
+
+    .divider-copy {
+      width: 66%;
+      position: relative;
+      z-index: 10;
+    }
+  }
+
+  /* =====================================================================
+     DOTTED LEADER UNTUK DAFTAR ISI MAJALAH
+     ===================================================================== */
+  .toc-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.75rem;
+    transition: background-color 180ms ease, transform 180ms ease;
+  }
+
+  .toc-row:hover {
+    background-color: #F5EFE6;
+    transform: translateX(3px);
+  }
+
+  .toc-leader {
+    flex: 1;
+    border-bottom: 1.5px dotted #CBBBA6;
+    transform: translateY(-2px);
+    min-width: 16px;
+  }
+
+  /* =====================================================================
+     VIDEO AUTOPLAY PLAYER & KONTROL RINGKAS
+     ===================================================================== */
+  .clip-shell {
+    position: relative;
+    background-color: #18181B;
+    border: 1px solid #27272A;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 14px 28px -18px rgba(24, 24, 27, 0.45);
+  }
+
+  .clip-shell video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #18181B;
+  }
+
+  .clip-hud-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 0.6rem 0.7rem;
+    background: linear-gradient(to bottom, rgba(24, 24, 27, 0.78), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .clip-controls-bottom {
+    position: absolute;
+    bottom: 0.55rem;
+    right: 0.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    z-index: 12;
+  }
+
+  .clip-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    height: 30px;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: rgba(24, 24, 27, 0.82);
+    color: #FFFDF9;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .clip-btn:hover {
+    background: #C2410C;
+    border-color: #FDBA74;
+    transform: translateY(-1px);
+  }
+
+  .clip-btn.is-unmuted {
+    background: #0E7490;
+    border-color: #67E8F9;
+  }
+
+  .clip-status-pill {
+    position: absolute;
+    bottom: 0.55rem;
+    left: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(24, 24, 27, 0.72);
+    color: #E4E4E7;
+    font-size: 10.5px;
+    font-family: 'JetBrains Mono', monospace;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .clip-error-banner {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1rem;
+    text-align: center;
+    background: #18181B;
+    color: #F4F4F5;
+    z-index: 14;
+  }
+
+  .clip-shell.has-error .clip-error-banner {
+    display: flex;
+  }
+
+  /* =====================================================================
+     FILTER TABS & FLOW STAGE TABS
+     ===================================================================== */
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.48rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #FFFDF9;
+    color: #3F3F46;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 170ms ease;
+  }
+
+  .filter-pill:hover {
+    border-color: #C2410C;
+    color: #C2410C;
+  }
+
+  .filter-pill.is-active {
+    background: #18181B;
+    border-color: #18181B;
+    color: #FFFDF9;
+    box-shadow: 0 6px 16px -8px rgba(24, 24, 27, 0.55);
+  }
+
+  .flow-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border-warm);
+    background: #FFFDF9;
+    color: #3F3F46;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 170ms ease;
+  }
+
+  .flow-tab:hover {
+    border-color: #0E7490;
+    color: #0E7490;
+  }
+
+  .flow-tab.is-active {
+    background: #0E7490;
+    border-color: #0E7490;
+    color: #FFFFFF;
+  }
+
+  .flow-step-item {
+    border-left: 3px solid var(--border-strong);
+    padding: 0.55rem 0.75rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    background: #FAF6F0;
+    transition: all 200ms ease;
+  }
+
+  .flow-step-item.is-highlighted {
+    border-left-color: #C2410C;
+    background: #FFF7ED;
+    box-shadow: inset 0 0 0 1px #FDBA74;
+  }
+
+  .flow-step-item.is-dimmed {
+    opacity: 0.62;
+  }
+
+  /* =====================================================================
+     STATUS BADGES (BAGIAN E: FAKTA VS FIKSI)
+     ===================================================================== */
+  .badge-sudah-ada {
+    background: var(--status-green-bg);
+    color: var(--status-green-text);
+    border: 1px solid var(--status-green-border);
+  }
+
+  .badge-sebagian {
+    background: var(--status-amber-bg);
+    color: var(--status-amber-text);
+    border: 1px solid var(--status-amber-border);
+  }
+
+  .badge-belum {
+    background: var(--status-red-bg);
+    color: var(--status-red-text);
+    border: 1px solid var(--status-red-border);
+  }
+
+  /* =====================================================================
+     INLINE CODE & TECHNICAL CLASSIFICATION TAPE
+     ===================================================================== */
+  .inline-code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem;
+    background: #EFE7DA;
+    color: #18181B;
+    border: 1px solid #DFD2BE;
+  }
+
+  .tech-tape {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.5rem;
+    background: #F4EFE7;
+    color: #0E7490;
+    border: 1px solid #D9CEBC;
+    border-left: 3.5px solid #0E7490;
+  }
+
+  /* =====================================================================
+     BAGIAN I: APA 7 HANGING INDENT
+     ===================================================================== */
+  .apa-ref {
+    padding-left: 2rem;
+    text-indent: -2rem;
+    line-height: 1.75;
+    color: #27272A;
+    word-break: break-word;
+  }
+
+  .apa-ref a {
+    color: #0E7490;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-all;
+  }
+
+  .apa-ref a:hover {
+    color: #C2410C;
+  }
+
+  /* =====================================================================
+     POSTER 2:3 ASPECT RATIO
+     ===================================================================== */
+  .poster-frame {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 20px 38px -18px rgba(24, 24, 27, 0.34);
+    background: #18181B;
+  }
+
+  .poster-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* =====================================================================
+     MODAL FULLSCREEN VIDEO
+     ===================================================================== */
+  #video-modal {
+    background: rgba(12, 12, 15, 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  #video-modal.is-open {
+    display: flex;
+    animation: fadeIn 180ms ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* =====================================================================
+     RESPONSIVE TABLE WRAPPER & SCROLLBAR
+     ===================================================================== */
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .table-scroll::-webkit-scrollbar-track {
+    background: #EFE7DA;
+    border-radius: 999px;
+  }
+
+  .table-scroll::-webkit-scrollbar-thumb {
+    background: #C2A98D;
+    border-radius: 999px;
+  }
+
+  .table-scroll::-webkit-scrollbar-thumb:hover {
+    background: #C2410C;
+  }
+
+  /* Print tweak */
+  @media print {
+    header, #reading-progress, #video-modal, .clip-controls-bottom {
+      display: none !important;
+    }
+    body {
+      background: #FFFFFF !important;
+    }
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-orange-200 selection:text-zinc-900">
+
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-50 nav-editorial">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Brand Mark -->
+        <a href="#hero-anggota" data-scroll class="flex items-center gap-2.5 shrink-0 group">
+          <span class="w-8 h-8 rounded-lg bg-[#18181B] text-[#F5EFE6] flex items-center justify-center border border-[#C2410C] shadow-sm group-hover:bg-[#C2410C] transition-colors">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+          </span>
+          <div class="leading-tight">
+            <div class="font-display text-sm font-bold tracking-tight text-[#18181B] group-hover:text-[#C2410C] transition-colors">
+              BR2049 <span class="text-[#C2410C]">•</span> Kelompok 6
+            </div>
+            <div class="font-mono-tech text-[10px] tracking-wider uppercase text-[#52525B]">
+              STPN · Literasi Digital
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Navigasi Bab" class="hidden xl:flex items-center gap-5 text-[12.5px] font-semibold">
+          <a href="#identitas-film" data-scroll class="nav-link">Identitas</a>
+          <a href="#bagian-a" data-scroll class="nav-link">A. Identifikasi</a>
+          <a href="#bagian-b" data-scroll class="nav-link">B. Penerapan</a>
+          <a href="#bagian-c" data-scroll class="nav-link">C. Evaluasi</a>
+          <a href="#bagian-d" data-scroll class="nav-link">D. Dampak</a>
+          <a href="#bagian-e" data-scroll class="nav-link">E. Fakta vs Fiksi</a>
+          <a href="#bagian-h" data-scroll class="nav-link">H. Kesimpulan</a>
+          <a href="#bagian-i" data-scroll class="nav-link">I. Daftar Pustaka</a>
+        </nav>
+
+        <!-- Right Quick Action & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <a href="#daftar-isi" data-scroll
+             class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#D4C2AA] bg-[#FFFDF9] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C] transition-colors">
+            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+            <span>Daftar Isi</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+                  class="xl:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#D4C2AA] bg-[#FFFDF9] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C] transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Navigasi Seluler" class="hidden xl:hidden pb-4 pt-3 border-t border-[#E4D7C5]">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold">
+          <a href="#hero-anggota" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">01. Anggota</a>
+          <a href="#identitas-film" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">02. Identitas Film</a>
+          <a href="#bagian-a" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">A. Identifikasi</a>
+          <a href="#bagian-b" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">B. Penerapan</a>
+          <a href="#bagian-c" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">C. Evaluasi</a>
+          <a href="#bagian-d" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">D. Dampak</a>
+          <a href="#bagian-e" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">E. Fakta vs Fiksi</a>
+          <a href="#bagian-h" data-scroll class="mobile-nav-link px-3 py-2 rounded-lg bg-[#FFFDF9] border border-[#E4D7C5] text-[#18181B] hover:border-[#C2410C] hover:text-[#C2410C]">H. Kesimpulan</a>
+          <a href="#bagian-i" data-scroll class="mobile-nav-link col-span-2 sm:col-span-4 px-3 py-2 rounded-lg bg-[#18181B] text-[#FFFDF9] text-center hover:bg-[#C2410C]">I. Daftar Pustaka (APA 7)</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 space-y-14 sm:space-y-16">
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 0: HERO EDITORIAL & ANGGOTA KELOMPOK 6                    -->
+    <!-- ================================================================ -->
+    <section id="hero-anggota" aria-label="Hero Editorial dan Anggota Kelompok 6">
+      <div id="hero-container"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 1: DAFTAR ISI INTERAKTIF                                  -->
+    <!-- ================================================================ -->
+    <section id="daftar-isi" aria-label="Daftar Isi Interaktif">
+      <div id="toc-container"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 2: IDENTITAS & SINOPSIS FILM                              -->
+    <!-- ================================================================ -->
+    <section id="identitas-film" aria-label="Identitas dan Sinopsis Film">
+      <div id="film-identity-container"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN A: A. Identifikasi Teknologi                              -->
+    <!-- ================================================================ -->
+    <section id="bagian-a" class="space-y-8" aria-labelledby="heading-a">
+      <div id="divider-a"></div>
+      <div id="section-a-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN B: B. Penerapan dalam Cerita                              -->
+    <!-- ================================================================ -->
+    <section id="bagian-b" class="space-y-8" aria-labelledby="heading-b">
+      <div id="divider-b"></div>
+      <div id="section-b-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN C: C. Evaluasi Kinerja                                    -->
+    <!-- ================================================================ -->
+    <section id="bagian-c" class="space-y-8" aria-labelledby="heading-c">
+      <div id="divider-c"></div>
+      <div id="section-c-container" class="space-y-10"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN D: D. Dampak Sosial dan Etika                             -->
+    <!-- ================================================================ -->
+    <section id="bagian-d" class="space-y-8" aria-labelledby="heading-d">
+      <div id="divider-d"></div>
+      <div id="section-d-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN E: E. Fakta vs Fiksi                                      -->
+    <!-- ================================================================ -->
+    <section id="bagian-e" class="space-y-8" aria-labelledby="heading-e">
+      <div id="divider-e"></div>
+      <div id="section-e-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN H: H. Kesimpulan                                          -->
+    <!-- ================================================================ -->
+    <section id="bagian-h" class="space-y-8" aria-labelledby="heading-h">
+      <div id="divider-h"></div>
+      <div id="section-h-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN I: I. Daftar Pustaka                                      -->
+    <!-- ================================================================ -->
+    <section id="bagian-i" class="space-y-6" aria-labelledby="heading-i">
+      <div id="section-i-container"></div>
+    </section>
+
+  </main>
+
+  <!-- Ringkas Footer Editorial (Tanpa Galeri Penutup) -->
+  <footer class="border-t border-[#D4C2AA] bg-[#EDE3D4]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-display font-bold text-sm text-[#18181B]">
+          Analisis Film <em>Blade Runner 2049</em> (2017) — AI, IoT &amp; Cloud Computing
+        </div>
+        <div class="font-mono-tech text-[11px] text-[#52525B] mt-1">
+          POLITEKNIK AGRARIA STPN • LITERASI DIGITAL • KELOMPOK 6 • FORMAT SITASI APA 7
+        </div>
+      </div>
+      <a href="#hero-anggota" data-scroll
+         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#18181B] text-[#FFFDF9] text-xs font-semibold hover:bg-[#C2410C] transition-colors shrink-0">
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        <span>Kembali ke Atas</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Modal Video Fullscreen (Dengan Controls & Suara Aktif) -->
+  <div id="video-modal" class="hidden fixed inset-0 z-[120] items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-clip-title">
+    <div class="relative w-full max-w-5xl bg-[#18181B] border border-zinc-700 rounded-2xl overflow-hidden shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-zinc-800 bg-zinc-900/95">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modal-clip-id" class="px-2 py-0.5 rounded bg-[#C2410C] text-white font-mono-tech text-[11px] font-semibold">CLIP-01</span>
+            <span id="modal-clip-time" class="font-mono-tech text-[11px] text-amber-300">00:00:00 – 00:00:00</span>
+            <span id="modal-cdn-badge" class="font-mono-tech text-[10px] px-2 py-0.5 rounded border border-cyan-700 text-cyan-300 bg-cyan-950/60">GitHub Pages (v2)</span>
+          </div>
+          <h3 id="modal-clip-title" class="font-display text-sm sm:text-base font-bold text-white truncate mt-1">Judul Cuplikan</h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Tutup modal video"
+                class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-zinc-800 text-zinc-200 border border-zinc-700 hover:bg-[#C2410C] hover:border-[#C2410C] hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Video Area -->
+      <div class="relative bg-black aspect-video w-full">
+        <video id="modal-video-el" class="w-full h-full object-contain" controls playsinline loop></video>
+        <div id="modal-error-msg" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-zinc-950 text-zinc-200">
+          <i data-lucide="video-off" class="w-10 h-10 text-amber-500 mb-3"></i>
+          <p class="font-display font-bold text-base">Video belum dapat dimuat dari CDN maupun fallback.</p>
+          <p id="modal-error-detail" class="font-mono-tech text-xs text-zinc-400 mt-1 break-all max-w-xl"></p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 sm:px-5 py-2.5 bg-zinc-900/95 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech text-zinc-400">
+        <span id="modal-clip-used">Digunakan pada bagian: -</span>
+        <span>Tekan ESC atau klik luar video untuk menutup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & Engine Scripts Inline (Digabung dari Data.html & Script.html) -->
+  <script>
+/**
+ * ============================================================================
+ * DATA.HTML — KONTEN LENGKAP MICROSITE BLADE RUNNER 2049 (2017)
+ * Institusi   : Politeknik Agraria STPN
+ * Mata Kuliah : Literasi Digital
+ * Pemilik     : KELOMPOK 6 (Tanpa Label Kelas)
+ * Format      : 100% Konten Utuh PRD Final (Tanpa Singkatan / Placeholder)
+ * ============================================================================
+ * Konvensi markup teks aman (diubah oleh formatter di Script.html):
+ *   *teks*  -> <em>teks</em>
+ *   `kode`  -> <code class="inline-code">kode</code>
+ * ============================================================================
+ */
+window.MICROSITE_DATA = {
+  cdn: {
+    primaryBase: "https://nabilgymnastiar-create.github.io/br2049-assets/",
+    fallbackBase: "https://cdn.jsdelivr.net/gh/nabilgymnastiar-create/br2049-assets@c90183f/",
+    query: "?v=2"
+  },
+
+  images: {
+    poster: "poster-br2049.jpg",
+    heroBg: "bg-hero-k.jpeg",
+    dividerA: "bg-divider-a-tech.jpeg",
+    dividerB: "bg-divider-joi.jpg",
+    dividerC: "bg-divider-c-eval.jpg",
+    dividerD: "bg-divider-d-ethics.jpg",
+    dividerEH: "bg-divider-h-outro.jpg"
+  },
+
+  /**
+   * 15 Aset Video Cuplikan .mp4 Terverifikasi (25 Detik)
+   */
+  clips: {
+    "CLIP-01": {
+      id: "CLIP-01",
+      file: "clip-01-baseline-test.mp4",
+      timecode: "00:14:55 – 00:15:20",
+      duration: "25 detik",
+      label: "Sistem Tes Baseline Otomatis",
+      usedIn: "A.1.01"
+    },
+    "CLIP-02": {
+      id: "CLIP-02",
+      file: "clip-02-joi-apartemen.mp4",
+      timecode: "00:19:52 – 00:20:17",
+      duration: "25 detik",
+      label: "Joi di Apartemen K",
+      usedIn: "A.1.02, D.2.1"
+    },
+    "CLIP-03": {
+      id: "CLIP-03",
+      file: "clip-03-iklan-joi-raksasa.mp4",
+      timecode: "02:17:17 – 02:17:42",
+      duration: "25 detik",
+      label: "Iklan Hologram AI Raksasa Joi",
+      usedIn: "A.1.03, C.2.5, C.2.6, D.2.1"
+    },
+    "CLIP-04": {
+      id: "CLIP-04",
+      file: "clip-04-pemindai-retina.mp4",
+      timecode: "00:07:55 – 00:08:20",
+      duration: "25 detik",
+      label: "Pemindai Biometrik Retina Genggam",
+      usedIn: "A.2.01, B.1"
+    },
+    "CLIP-05": {
+      id: "CLIP-05",
+      file: "clip-05-drone-barracuda.mp4",
+      timecode: "00:41:56 – 00:42:21",
+      duration: "25 detik",
+      label: "Drone Optik Barracuda & Implan Saraf",
+      usedIn: "A.2.02, C.1.2"
+    },
+    "CLIP-06": {
+      id: "CLIP-06",
+      file: "clip-06-kacamata-ar-drone.mp4",
+      timecode: "01:03:58 – 01:04:23",
+      duration: "25 detik",
+      label: "Kacamata Pintar AR & Drone Tempur",
+      usedIn: "A.2.03, B.3, C.1.3, C.2.7, D.2.2"
+    },
+    "CLIP-07": {
+      id: "CLIP-07",
+      file: "clip-07-arsip-bola-memori.mp4",
+      timecode: "00:33:56 – 00:34:21",
+      duration: "25 detik",
+      label: "Arsip Bola Memori & Kerusakan Pemadaman",
+      usedIn: "A.3.01, C.1.4"
+    },
+    "CLIP-08": {
+      id: "CLIP-08",
+      file: "clip-08-database-dna-lapd.mp4",
+      timecode: "00:57:56 – 00:58:21",
+      duration: "25 detik",
+      label: "Terminal Basis Data DNA Terpusat LAPD",
+      usedIn: "A.3.02, B.2, C.1.1"
+    },
+    "CLIP-09": {
+      id: "CLIP-09",
+      file: "clip-09-migrasi-emanator.mp4",
+      timecode: "01:33:02 – 01:33:27",
+      duration: "25 detik",
+      label: "Migrasi Data Joi ke Emanator Lokal",
+      usedIn: "A.3.03, C.2.6"
+    },
+    "CLIP-10": {
+      id: "CLIP-10",
+      file: "clip-10-pelacak-mariette.mp4",
+      timecode: "02:01:55 – 02:02:20",
+      duration: "25 detik",
+      label: "Pelacak Tersembunyi Mariette di Mantel K",
+      usedIn: "C.2.5, D.2.2"
+    },
+    "CLIP-11": {
+      id: "CLIP-11",
+      file: "clip-11-emanator-dihancurkan.mp4",
+      timecode: "02:00:55 – 02:01:20",
+      duration: "25 detik",
+      label: "Emanator Dihancurkan oleh Luv",
+      usedIn: "C.2.6"
+    },
+    "CLIP-12": {
+      id: "CLIP-12",
+      file: "clip-12-joshi-human-oversight.mp4",
+      timecode: "01:24:55 – 01:25:20",
+      duration: "25 detik",
+      label: "Intervensi Letnan Joshi (Human Oversight)",
+      usedIn: "C.2.7"
+    },
+    "CLIP-13": {
+      id: "CLIP-13",
+      file: "clip-13-panti-asuhan-eksploitasi.mp4",
+      timecode: "01:06:55 – 01:07:20",
+      duration: "25 detik",
+      label: "Panti Asuhan & Eksploitasi Pekerja Anak",
+      usedIn: "D.2.3"
+    },
+    "CLIP-14": {
+      id: "CLIP-14",
+      file: "clip-14-neon-offworld.mp4",
+      timecode: "02:02:56 – 02:03:21",
+      duration: "25 detik",
+      label: "Neon Iklan Off-World",
+      usedIn: "D.2.3"
+    },
+    "CLIP-15": {
+      id: "CLIP-15",
+      file: "clip-15-lab-memori-stelline.mp4",
+      timecode: "01:18:00 – 01:18:25",
+      duration: "25 detik",
+      label: "Laboratorium Memori Dr. Ana Stelline",
+      usedIn: "D.2.4"
+    }
+  },
+
+  /**
+   * Bagian 0: Hero Editorial & Anggota Kelompok 6
+   */
+  hero: {
+    badge: "POLITEKNIK AGRARIA STPN • LITERASI DIGITAL • KELOMPOK 6",
+    title: "Analisis Review Film: *Blade Runner 2049* (2017)",
+    subtitle: "Integrasi Artificial Intelligence (AI), Internet of Things (IoT), dan Cloud Computing",
+    institution: "Politeknik Agraria STPN",
+    course: "Literasi Digital",
+    group: "KELOMPOK 6",
+    referenceNote: "Analisis berbasis verifikasi langsung 15 cuplikan video dari file referensi `Blade-runner-2049-2017.mp4` (`02:43:27`)",
+    members: [
+      { no: "01", name: "Chef Revansyawal Pratama", nit: "NIT. 23324548" },
+      { no: "02", name: "Farhan Abadi", nit: "NIT. 23324554" },
+      { no: "03", name: "Fransisco Rendra Firotama", nit: "NIT. 23324558" },
+      { no: "04", name: "Ilyas Kurnia Eka Ardiansyah", nit: "NIT. 23324563" },
+      { no: "05", name: "Nabil Gymnastiar Dofir", nit: "NIT. 23324576" },
+      { no: "06", name: "Naila Fauzia Rahmasuci", nit: "NIT. 23324578" },
+      { no: "07", name: "Saskia Putri Naliska", nit: "NIT. 23324587" },
+      { no: "08", name: "Shafira Twassa Salshabila", nit: "NIT. 23324589" }
+    ]
+  },
+
+  /**
+   * Bagian 1: Daftar Isi Interaktif
+   */
+  toc: [
+    { no: "01", label: "Anggota Kelompok 6", meta: "8 Anggota • STPN", href: "#hero-anggota" },
+    { no: "02", label: "Identitas & Sinopsis Film", meta: "Bagian 1.1 & Pengantar", href: "#identitas-film" },
+    { no: "03", label: "A. Identifikasi Teknologi", meta: "9 Cuplikan • AI, IoT, Cloud", href: "#bagian-a" },
+    { no: "04", label: "B. Penerapan dalam Cerita", meta: "3 Adegan Kunci & Tabel", href: "#bagian-b" },
+    { no: "05", label: "C. Evaluasi Kinerja", meta: "7 Aspek Teknis & Kritis", href: "#bagian-c" },
+    { no: "06", label: "D. Dampak Sosial dan Etika", meta: "D.1 – D.4 Analisis Lengkap", href: "#bagian-d" },
+    { no: "07", label: "E. Fakta vs Fiksi", meta: "7 Perbandingan Teknologi", href: "#bagian-e" },
+    { no: "08", label: "H. Kesimpulan", meta: "Sintesis & Kutipan Freysa", href: "#bagian-h" },
+    { no: "09", label: "I. Daftar Pustaka", meta: "6 Referensi APA 7", href: "#bagian-i" }
+  ],
+
+  /**
+   * Bagian 2: Identitas & Sinopsis Film
+   */
+  film: {
+    sectionTitle: "1.1 Identitas Film",
+    posterCaption: "Poster Resmi — *Blade Runner 2049* (2017)",
+    metadata: [
+      { icon: "film", label: "Judul Film", value: "*Blade Runner 2049*" },
+      { icon: "calendar", label: "Tahun Rilis", value: "6 Oktober 2017 (Amerika Serikat)" },
+      { icon: "clapperboard", label: "Sutradara", value: "Denis Villeneuve" },
+      { icon: "pen-tool", label: "Penulis Skenario", value: "Hampton Fancher & Michael Green" },
+      { icon: "users", label: "Produser", value: "Andrew A. Kosove, Broderick Johnson, Bud Yorkin, Cynthia Sikes Yorkin" },
+      { icon: "building-2", label: "Studio / Produksi", value: "Alcon Entertainment, Columbia Pictures, Scott Free Productions" },
+      { icon: "sparkles", label: "Genre", value: "Fiksi Ilmiah (*Sci-Fi*), Neo-Noir, Thriller" },
+      { icon: "star", label: "Pemeran Utama", value: "Ryan Gosling (K), Harrison Ford (Rick Deckard), Ana de Armas (Joi), Sylvia Hoeks (Luv), Robin Wright (Letnan Joshi), Jared Leto (Niander Wallace), Carla Juri (Dr. Ana Stelline), Dave Bautista (Sapper Morton)" },
+      { icon: "clock", label: "Durasi", value: "163 menit (File referensi analisis: `Blade-runner-2049-2017.mp4`, durasi `02:43:27`)" },
+      { icon: "map-pin", label: "Latar Waktu & Tempat", value: "Tahun 2049, Los Angeles dan California pasca-bencana ekologis serta *Blackout* (Pemadaman data massal)" }
+    ],
+    synopsis: "Berlatar tiga puluh tahun setelah peristiwa *Blade Runner* (1982), *Blade Runner 2049* mengikuti Petugas K (Ryan Gosling), seorang *Replicant* model Nexus-9 yang bertugas sebagai *Blade Runner* di Kepolisian Los Angeles (LAPD) untuk \"memensiunkan\" *Replicant* generasi lama yang melarikan diri. Dalam sebuah misi di lahan pertanian milik Sapper Morton, K menemukan kotak terkubur berisi kerangka seorang *Replicant* perempuan yang terbukti pernah melahirkan secara biologis—sebuah rahasia yang berpotensi meruntuhkan tatanan sosial antara manusia dan *Replicant*. Di bawah perintah Letnan Joshi dan ditemani asisten hologram AI pribadinya, Joi (Ana de Armas), K menelusuri arsip DNA yang dimanipulasi hingga membawanya kepada mantan *Blade Runner* Rick Deckard (Harrison Ford). Sementara itu, korporasi monopoli Wallace Corp yang dipimpin Niander Wallace mengerahkan kaki tangannya, Luv (Sylvia Hoeks), bersama armada drone tempur dan sistem pengawasan jarak jauh untuk memburu rahasia tersebut demi menguasai produksi massal *Replicant*.",
+    background: "*Blade Runner 2049* sangat relevan untuk kajian mata kuliah Literasi Digital karena menggambarkan ekosistem teknologi AI, IoT, dan Cloud Computing yang telah menyatu dalam ruang privat, penegakan hukum, hingga monopoli korporasi. Film ini memperlihatkan ketegangan nyata antara penyimpanan berbasis *cloud* vs lokal (*edge*), kerentanan infrastruktur data terhadap bencana (*Blackout*), pengawasan massal via drone dan pelacak, serta ketergantungan emosional manusia pada AI komersial.",
+    scope: "Analisis ini memetakan integrasi AI, IoT, dan Cloud Computing dalam *Blade Runner 2049* berdasarkan verifikasi langsung 15 cuplikan video berdurasi 25 detik dari file referensi `Blade-runner-2049-2017.mp4` beserta kutipan *subtitle* bahasa Indonesia, lalu mengevaluasi kinerja teknis, dampak sosial-etika, serta perbandingan fakta vs fiksi dengan dukungan referensi kredibel berformat APA 7."
+  },
+
+  /**
+   * Pembatas Bab (Section Dividers) — Partial Background Image (35-40% kanan)
+   * Hero: bg-hero-k.jpeg | A: bg-divider-a-tech.jpeg | B: bg-divider-joi.jpg
+   * C: bg-divider-c-eval.jpg | D: bg-divider-d-ethics.jpg | E & H: bg-divider-h-outro.jpg
+   */
+  dividers: {
+    A: {
+      code: "BAGIAN A",
+      title: "A. Identifikasi Teknologi",
+      subtitle: "Pemetaan 9 teknologi inti pada lapisan Artificial Intelligence (AI), Internet of Things (IoT), dan Cloud Computing beserta bukti video berdurasi 25 detik.",
+      bg: "dividerA"
+    },
+    B: {
+      code: "BAGIAN B",
+      title: "B. Penerapan dalam Cerita",
+      subtitle: "Alur integrasi 5 tahap (Sensor/IoT → Jaringan → Cloud/Backend → AI → Aksi) pada 3 adegan kunci penggerak alur film.",
+      bg: "dividerB"
+    },
+    C: {
+      code: "BAGIAN C",
+      title: "C. Evaluasi Kinerja",
+      subtitle: "Telaah kritis 4 aspek teknis utama (Ketepatan, Latensi, Konektivitas, Keamanan) dan 3 aspek kritis mendalam (Privasi, Skalabilitas & Ketersediaan, Human Oversight).",
+      bg: "dividerC"
+    },
+    D: {
+      code: "BAGIAN D",
+      title: "D. Dampak Sosial dan Etika",
+      subtitle: "Evaluasi persepsi penonton, 4 dampak sosial utama, 5 isu etika paling menonjol, serta pemetaan pihak yang diuntungkan dan dirugikan.",
+      bg: "dividerD"
+    },
+    E: {
+      code: "BAGIAN E",
+      title: "E. Fakta vs Fiksi",
+      subtitle: "Komparasi 7 teknologi fiktif dalam film terhadap kondisi teknologi dunia nyata saat ini berdasarkan sumber ilmiah dan regulasi.",
+      bg: "dividerEH"
+    },
+    H: {
+      code: "BAGIAN H",
+      title: "H. Kesimpulan",
+      subtitle: "Sintesis realisme ekosistem AI, IoT, dan Cloud Computing dalam Blade Runner 2049 serta refleksi etika bagi masa depan teknologi.",
+      bg: "dividerEH"
+    }
+  },
+
+  /**
+   * Bagian A: A. Identifikasi Teknologi (9 Cuplikan Zigzag)
+   */
+  sectionA: {
+    layers: [
+      { key: "AI", label: "A.1 Artificial Intelligence (AI)", shortLabel: "AI", color: "amber" },
+      { key: "IoT", label: "A.2 Internet of Things (IoT)", shortLabel: "IoT", color: "cyan" },
+      { key: "Cloud", label: "A.3 Cloud Computing & Penyimpanan Data Terpusat", shortLabel: "Cloud", color: "charcoal" }
+    ],
+    items: [
+      {
+        id: "A.1.01",
+        no: "01",
+        layer: "AI",
+        layerTitle: "A.1 Artificial Intelligence (AI)",
+        title: "Sistem Tes *Baseline* Otomatis (*Voice & Biometric AI*)",
+        clipId: "CLIP-01",
+        timecode: "00:14:55 – 00:15:20",
+        duration: "25 detik",
+        status: "Eksplisit",
+        classification: "AI • NLP (Speech Recognition) • Biometric Affective Analysis • Real-time Diagnostics",
+        description: "Unit sensor dinding putih otomatis memandu perintah cepat (*\"Dalam Sel dihubungkan.\"*) untuk menguji kestabilan emosi dan kepatuhan K. Adegan ini merepresentasikan AI diagnostik dan pemrosesan bahasa alami (NLP) yang menilai kondisi psikologis pengguna secara *real-time*."
+      },
+      {
+        id: "A.1.02",
+        no: "02",
+        layer: "AI",
+        layerTitle: "A.1 Artificial Intelligence (AI)",
+        title: "Joi (Asisten Pendamping AI Hologram)",
+        clipId: "CLIP-02",
+        timecode: "00:19:52 – 00:20:17",
+        duration: "25 detik",
+        status: "Eksplisit",
+        classification: "AI / ML • Conversational AI (NLP) • Affective Computing • Adaptive Agent",
+        description: "K menekan pengendali di bawah rel proyektor langit-langit untuk mengaktifkan Joi, entitas AI hologram interaktif yang bergerak dan berkomunikasi di dalam apartemen. Ini menampilkan AI percakapan (*conversational agent*) yang dirancang meniru empati dan perilaku manusia."
+      },
+      {
+        id: "A.1.03",
+        no: "03",
+        layer: "AI",
+        layerTitle: "A.1 Artificial Intelligence (AI)",
+        title: "Iklan Hologram AI Raksasa Joi (Personalisasi Interaktif)",
+        clipId: "CLIP-03",
+        timecode: "02:17:17 – 02:17:42",
+        duration: "25 detik",
+        status: "Eksplisit",
+        classification: "AI / ML • Computer Vision (User Profiling) • Personalized Recommendation • Interactive NLP",
+        description: "Hologram raksasa Joi menunjuk ke arah K dan menyapanya secara personal (*\"Aku bisa memperbaikinya... Kau tampak seperti Joe baik.\"*). Adegan ini merepresentasikan AI periklanan adaptif yang mengenali profil pengguna dan menghasilkan interaksi terpersonalisasi di ruang publik."
+      },
+      {
+        id: "A.2.01",
+        no: "01",
+        layer: "IoT",
+        layerTitle: "A.2 Internet of Things (IoT)",
+        title: "Pemindai Biometrik Retina Genggam (*Connected Scanner*)",
+        clipId: "CLIP-04",
+        timecode: "00:07:55 – 00:08:20",
+        duration: "25 detik",
+        status: "Implisit",
+        classification: "IoT Sensor • Pemindai Optik/Biometrik Retina • Perangkat Terhubung (Connected Handheld)",
+        description: "K mengoperasikan pemindai portabel untuk memverifikasi identitas mata Sapper Morton (*\"Bisakah kau menengok ke sebelah kiri?\"*). Secara implisit, sensor genggam ini terhubung ke sistem identifikasi kepolisian untuk mencocokkan nomor seri *Replicant* secara instan."
+      },
+      {
+        id: "A.2.02",
+        no: "02",
+        layer: "IoT",
+        layerTitle: "A.2 Internet of Things (IoT)",
+        title: "Drone Optik \"Barracuda\" & Implan Saraf Nirkabel",
+        clipId: "CLIP-05",
+        timecode: "00:41:56 – 00:42:21",
+        duration: "25 detik",
+        status: "Eksplisit",
+        classification: "IoT Cyber-Physical System • Sensor Kamera Mikro • Aktuator Terbang Otonom • Implan Penerima Nirkabel",
+        description: "Drone mikro terbang mengelilingi Luv dan Niander Wallace sementara indikator biru pada implan di leher Wallace menyala sebagai penerima sinyal. Adegan ini menggambarkan ekosistem IoT ketika sensor kamera terbang terhubung secara nirkabel ke antarmuka tubuh untuk mengirim umpan visual *real-time*."
+      },
+      {
+        id: "A.2.03",
+        no: "03",
+        layer: "IoT",
+        layerTitle: "A.2 Internet of Things (IoT)",
+        title: "Kacamata Pintar AR & Kendali Drone Tempur Jarak Jauh",
+        clipId: "CLIP-06",
+        timecode: "01:03:58 – 01:04:23",
+        duration: "25 detik",
+        status: "Eksplisit",
+        classification: "IoT Wearable (Smart Glasses AR) • Sensor Optik Drone • Aktuator Senjata Jarak Jauh (Remote Actuation)",
+        description: "Dari citra kamera drone udara yang diperbesar ke *Spinner* K, adegan berpindah ke Luv yang memakai kacamata pintar AR berisi pantulan visual drone sambil memberi perintah suara (*\"Lakukan Tugasmu.\"*). Ini merepresentasikan kendali perangkat fisik jarak jauh (*remote actuation*) berbasis sensor dan suara dalam jaringan IoT."
+      },
+      {
+        id: "A.3.01",
+        no: "01",
+        layer: "Cloud",
+        layerTitle: "A.3 Cloud Computing & Penyimpanan Data Terpusat",
+        title: "Arsip Bola Memori & Kerusakan Data Pemadaman (*Data Backup Vault*)",
+        clipId: "CLIP-07",
+        timecode: "00:33:56 – 00:34:21",
+        duration: "25 detik",
+        status: "Implisit",
+        classification: "Cloud / Archival Storage • Redundansi Data • Disaster Recovery",
+        description: "Luv memperlihatkan rak bola penyimpanan memori yang rusak akibat Pemadaman (*\"Semua ingatan kita selalu tersimpan. Tapi semuanya hancur saat Pemadaman.\"*), lalu memindai satu bola tersisa di terminal pembaca. Secara implisit, ini mencerminkan pentingnya *cloud backup*, redundansi, serta risiko kehilangan data terpusat akibat kegagalan infrastruktur."
+      },
+      {
+        id: "A.3.02",
+        no: "02",
+        layer: "Cloud",
+        layerTitle: "A.3 Cloud Computing & Penyimpanan Data Terpusat",
+        title: "Terminal Basis Data DNA Terpusat (*LAPD Central Database*)",
+        clipId: "CLIP-08",
+        timecode: "00:57:56 – 00:58:21",
+        duration: "25 detik",
+        status: "Eksplisit",
+        classification: "Cloud Database • Komputasi Kueri Terpusat (Data Retrieval) • Penyimpanan Catatan Skala Besar",
+        description: "K dan Joi memeriksa antarmuka hologram basis data yang menampilkan profil `GENDER: MALE / FEMALE` dan `DATA GROUP` (*\"Dua orang tak mungkin memiliki DNA sama. Satu dari mereka tak nyata.\"*). Adegan ini merepresentasikan komputasi awan (*cloud database*) yang menyimpan dan melayani kueri catatan kependudukan berskala besar secara jarak jauh."
+      },
+      {
+        id: "A.3.03",
+        no: "03",
+        layer: "Cloud",
+        layerTitle: "A.3 Cloud Computing & Penyimpanan Data Terpusat",
+        title: "Penghapusan Data dari Konsol Utama & Migrasi ke *Emanator* Lokal",
+        clipId: "CLIP-09",
+        timecode: "01:33:02 – 01:33:27",
+        duration: "25 detik",
+        status: "Implisit",
+        classification: "Cloud Synchronization vs Local / Edge Storage • Single Point of Failure",
+        description: "Joi meminta K menghapus salinannya dari konsol utama apartemen (*\"Kau harus menghapusku dari alatnya.\"*) dan memindahkan seluruh datanya ke *Emanator* portabel (*\"Taruhlah di sini.\"*). Secara implisit, ini menunjukkan perbedaan antara penyimpanan tersinkronisasi/berbasis *cloud* (memiliki cadangan di sistem pusat) dan penyimpanan lokal (*offline/edge storage*) tanpa *backup*."
+      }
+    ]
+  },
+
+  /**
+   * Bagian B: B. Penerapan dalam Cerita (3 Adegan Kunci + Alur 5 Tahap + Tabel Ringkasan)
+   */
+  sectionB: {
+    stages: [
+      { key: "iot", label: "Sensor/IoT", icon: "radio" },
+      { key: "network", label: "Jaringan", icon: "wifi" },
+      { key: "cloud", label: "Cloud/Backend", icon: "cloud" },
+      { key: "ai", label: "AI", icon: "cpu" },
+      { key: "action", label: "Aksi", icon: "zap" }
+    ],
+    scenes: [
+      {
+        code: "B.1",
+        title: "Identifikasi Biometrik & Profil Buronan Sapper Morton",
+        timecode: "00:07:55 – 00:11:10",
+        clipId: "CLIP-04",
+        flow: {
+          iot: "K menggunakan pemindai biometrik retina genggam di rumah Sapper Morton (`00:07:55 – 00:08:20`, *\"Bisakah kau menengok ke sebelah kiri?\"*).",
+          network: "Data hasil pemindaian retina dikirim nirkabel dari perangkat lapangan menuju sistem komunikasi kendaraan *Spinner* dan jaringan kepolisian LAPD.",
+          cloud: "Server pusat LAPD menerima identitas biologis tersebut lalu menarik berkas riwayat kriminal, foto wajah, serta catatan masa lalu Sapper Morton.",
+          ai: "Sistem pencocokan biometrik mengidentifikasi Sapper sebagai *Replicant* buronan model lama (Nexus-8) dan menyaring catatan anomali keberadaannya.",
+          action: "Profil lengkap muncul di layar kokpit *Spinner* (`00:11:00`, *\"Dia menghilang setelah Calantha\"*), memastikan status target sebelum K melanjutkan penyisiran area sekitar pohon mati (`00:12:00`)."
+        },
+        role: "Memperlihatkan ketergantungan kerja *Blade Runner* pada integrasi pemindai lapangan dan basis data kepolisian, sekaligus memicu penyisiran lahan yang berujung pada penemuan kotak tulang misterius—penggerak utama seluruh misteri cerita."
+      },
+      {
+        code: "B.2",
+        title: "Penelusuran Anomali Basis Data DNA bersama Joi",
+        timecode: "00:56:00 – 00:58:10",
+        clipId: "CLIP-08",
+        flow: {
+          iot: "K memasukkan data sampel DNA forensik ke terminal pembaca optik di ruang kerja LAPD serta menghubungkan proyektor lokal *Emanator* agar Joi ikut melihat layar.",
+          network: "Terminal mengakses jalur data internal LAPD yang terhubung dengan arsip kependudukan dan catatan genetik pusat.",
+          cloud: "Basis data DNA terpusat (*Central Archive / DATA GROUP*) menampilkan ribuan catatan profil warga dan mengembalikan dua entri dengan kode genetik serupa (`MALE` dan `FEMALE`).",
+          ai: "Joi berperan sebagai asisten analitik yang membandingkan pola kedua catatan secara paralel, mendeteksi ketidakmungkinan biologis, lalu merumuskan kesimpulan (*\"Dua orang tak mungkin memiliki DNA sama. Satu dari mereka tak nyata.\"*, `00:57:56 – 00:58:21`).",
+          action: "K memutuskan menelusuri jejak catatan asli yang \"nyata\" menuju Panti Asuhan Morrill Cole di San Diego."
+        },
+        role: "Menjadi titik balik intelektual dan emosional bagi K karena membuktikan bahwa catatan kelahiran sengaja dimanipulasi untuk menyembunyikan anak Rachael, sekaligus mengarahkan alur cerita langsung ke rahasia masa lalu panti asuhan."
+      },
+      {
+        code: "B.3",
+        title: "Pengintaian & Serangan Drone Jarak Jauh oleh Luv",
+        timecode: "01:01:00 – 01:04:45",
+        clipId: "CLIP-06",
+        flow: {
+          iot: "Drone tempur udara (*attack pilotfish*) memindai area tempat pembuangan San Diego (`01:01:00`) dan terhubung dengan kacamata pintar AR yang dikenakan Luv di markas Wallace Corp (`01:03:58 – 01:04:23`).",
+          network: "Tautan telemetri nirkabel jarak jauh mengalirkan video langsung dari lokasi kejadian ke lensa AR Luv sekaligus mengirim balik instruksi suara secara *real-time*.",
+          cloud: "Pusat kendali Wallace Corp memproses citra udara, koordinat posisi *Spinner* K, serta otorisasi penembakan misil.",
+          ai: "Sistem pengenalan visual dan pembidik otomatis menanggapi perintah suara (*\"Perdekat.\"* dan *\"Lakukan Tugasmu.\"*, `01:03:58 – 01:04:23`) untuk mengunci dan menghancurkan posisi para pemulung di sekitar K.",
+          action: "Rudal dijatuhkan ke tempat pembuangan sehingga K selamat dari kepungan (`01:04:40`) sementara Luv memerintahkan pengawasan lanjutan (*\"Temukan anak itu.\"*, `01:04:10`)."
+        },
+        role: "Menonjolkan kontras dingin antara kekerasan lapangan dan kendali jarak jauh berbasis teknologi tinggi, serta membuktikan bahwa K diam-diam dipantau dan dimanfaatkan Wallace Corp untuk menuntun mereka ke anak Rachael."
+      }
+    ]
+  },
+
+  /**
+   * Bagian C: C. Evaluasi Kinerja (C.1: 4 Aspek Teknis | C.2: 3 Aspek Kritis Mendalam)
+   */
+  sectionC: {
+    c1Title: "C.1 Empat Aspek Teknis Utama",
+    c1Subtitle: "Evaluasi langsung berdasarkan bukti visual adegan kunci film mengenai ketepatan, latensi, konektivitas, dan keamanan siber.",
+    c1Items: [
+      {
+        no: "01",
+        title: "Ketepatan (*Accuracy & Bias*)",
+        timecode: "00:57:56 – 00:58:21",
+        clipId: "CLIP-08",
+        icon: "target",
+        analysis: "Sistem basis data DNA dan analitik Joi sangat akurat mencocokkan pola struktural sehingga mendeteksi anomali duplikasi catatan (`MALE/FEMALE`). Namun, pemrosesan data mentah tidak kebal terhadap bias manipulasi historis dan risiko *over-reliance*: kesimpulan lanjutan K (berasumsi memori kuda kayu miliknya sendiri) menunjukkan keluaran komputasi yang tepat tetap dapat menyesatkan jika data sumber tidak lengkap atau direkayasa (NIST, 2023)."
+      },
+      {
+        no: "02",
+        title: "Latensi (*Latency & Edge Computing*)",
+        timecode: "00:41:56 – 00:42:21",
+        clipId: "CLIP-05",
+        icon: "gauge",
+        analysis: "Drone mikro \"Barracuda\" memproses dan mentransmisikan umpan visual langsung ke implan saraf di leher Niander Wallace dengan latensi mendekati nol sehingga memungkinkan interaksi *real-time*. Pemrosesan jarak dekat (*edge computing*) di perangkat lokal mutlak diperlukan karena perjalanan data bolak-balik ke *cloud* pusat terlalu berisiko menimbulkan jeda pada antarmuka visual-saraf maupun kendali drone cepat."
+      },
+      {
+        no: "03",
+        title: "Konektivitas (*Connectivity*)",
+        timecode: "01:03:58 – 01:04:23",
+        clipId: "CLIP-06",
+        icon: "wifi",
+        analysis: "Koneksi nirkabel antara kacamata pintar AR Luv di markas Wallace Corp dan drone tempur di San Diego tetap jernih meski melewati medan ekstrem dan puing. Ini mengasumsikan jaringan berkecepatan tinggi dengan *bandwidth* stabil, namun sekaligus menjadi titik ketergantungan fatal apabila sinyal terputus, diblokir (*jamming*), atau berada di luar jangkauan."
+      },
+      {
+        no: "04",
+        title: "Keamanan (*Cybersecurity & Resilience*)",
+        timecode: "00:33:56 – 00:34:21",
+        clipId: "CLIP-07",
+        icon: "shield-alert",
+        analysis: "Dialog Luv (*\"Semua ingatan kita selalu tersimpan. Tapi semuanya hancur saat Pemadaman.\"*) menyingkap kegagalan ketahanan infrastruktur (*resilience*) secara katastropik akibat serangan EMP/bencana (*Blackout*). Arsip digital terpusat rentan musnah massal karena lemahnya perlindungan fisik, isolasi jaringan, dan strategi pemulihan bencana (*disaster recovery*)."
+      }
+    ],
+    c2Title: "C.2 Tiga Aspek Kritis Mendalam",
+    c2Subtitle: "Analisis berstruktur sub-poin mengenai privasi data spesifik, skalabilitas vs kerentanan lokal, dan peran pengawasan manusia.",
+    c2Items: [
+      {
+        no: "05",
+        title: "Privasi",
+        timecode: "02:01:55 – 02:02:20 & 02:17:17 – 02:17:42",
+        clipIds: ["CLIP-10", "CLIP-03"],
+        icon: "eye-off",
+        subpoints: [
+          {
+            label: "(A) Data yang dikumpulkan",
+            text: "lokasi fisik *real-time* (pelacak Mariette di mantel K), biometrik retina/DNA di LAPD, profil emosional interaksi Joi;"
+          },
+          {
+            label: "(B) Pemilik",
+            text: "korporasi penyedia layanan (Wallace Corp) dan aparat negara (LAPD), bukan subjek data;"
+          },
+          {
+            label: "(C) Persetujuan",
+            text: "tidak ada *informed consent*—pelacakan dilakukan diam-diam dan iklan hologram memanfaatkan profil pribadi tanpa opsi penolakan. Di Indonesia, data biometrik dan genetika tergolong data pribadi spesifik yang dilindungi Pasal 4 ayat (2) UU No. 27 Tahun 2022 (UU PDP)."
+          }
+        ]
+      },
+      {
+        no: "06",
+        title: "Skalabilitas dan Ketersediaan",
+        timecode: "01:33:02 – 01:33:27 & 02:00:55 – 02:01:20",
+        clipIds: ["CLIP-11", "CLIP-09"],
+        icon: "server",
+        subpoints: [
+          {
+            label: "(A) Skalabilitas massal",
+            text: "Wallace Corp mendistribusikan produk AI Joi dan iklan hologram secara masif di seluruh kota (`CLIP-03`), menandakan arsitektur *cloud* sangat skalabel;"
+          },
+          {
+            label: "(B) Ketersediaan sistem pribadi",
+            text: "sangat rapuh saat beralih ke penyimpanan lokal murni—setelah salinan Joi dihapus dari konsol pusat (`01:33:02`), *Emanator* menjadi *single point of failure* tanpa *backup*, dan saat Luv menginjak *Emanator* (`02:00:55`), seluruh data Joi hilang permanen."
+          }
+        ]
+      },
+      {
+        no: "07",
+        title: "*Human Oversight*",
+        timecode: "01:23:00 – 01:25:20",
+        clipIds: ["CLIP-12", "CLIP-06"],
+        icon: "user-check",
+        subpoints: [
+          {
+            label: "(A) Mekanisme koreksi",
+            text: "setelah K gagal tes *baseline* otomatis kedua dan langsung ditahan prosedur sistem (`01:23:00`), Letnan Joshi hadir sebagai *human-in-the-loop* yang memberi K waktu 48 jam (`01:24:55 – 01:25:20`, *\"Aku bisa membantumu keluar dari Stasiun ini hidup-hidup.\"*)."
+          },
+          {
+            label: "(B) Evaluasi kritis",
+            text: "pengawasan manusia krusial untuk menimbang konteks moral yang tidak dipahami algoritma kaku (UNESCO, 2021; NIST, 2023); sebaliknya, operasi drone Luv (`01:03:58`) menunjukkan kendali manusia tanpa akuntabilitas eksternal."
+          }
+        ]
+      }
+    ]
+  },
+
+  /**
+   * Bagian D: D. Dampak Sosial dan Etika (D.1 – D.4)
+   */
+  sectionD: {
+    d1: {
+      title: "D.1 Persepsi & Kewaspadaan Penonton",
+      positiveTitle: "Dampak Positif",
+      positiveText: "Meningkatkan kewaspadaan penonton terhadap ketergantungan emosional pada AI pendamping komersial, risiko hilangnya data lokal tanpa *backup*, serta ancaman pelacakan diam-diam di ruang privat.",
+      criticalTitle: "Catatan Kritis",
+      criticalText: "Visual fiksi ilmiah yang dramatis (seperti *Replicant* biologis atau hologram raksasa) berpotensi mengalihkan perhatian penonton dari risiko nyata hari ini—seperti kebocoran data biometrik, monopoli *cloud*, dan personalisasi iklan manipulatif."
+    },
+    d2: {
+      title: "D.2 Empat Dampak Sosial Utama",
+      items: [
+        {
+          no: "01",
+          title: "Ketergantungan Emosional & Isolasi Sosial",
+          timecode: "00:19:52 – 00:20:17 & 02:17:17 – 02:17:42",
+          clipIds: ["CLIP-02", "CLIP-03"],
+          text: "K menggantungkan kebutuhan emosionalnya sepenuhnya pada Joi, produk AI komersial. Iklan raksasa (*\"Kau tampak kesepian... Aku bisa memperbaikinya\"*) mempertegas masyarakat terasing yang menyerahkan keintiman kepada korporasi."
+        },
+        {
+          no: "02",
+          title: "Pengawasan Massal & Hilangnya Ruang Pribadi",
+          timecode: "01:03:58 – 01:04:23 & 02:01:55 – 02:02:20",
+          clipIds: ["CLIP-06", "CLIP-10"],
+          text: "Drone bersenjata Wallace Corp dan pelacak tersembunyi di jaket K menandakan individu dapat dipantau kapan saja tanpa persetujuan, mengikis batas ruang publik dan privat."
+        },
+        {
+          no: "03",
+          title: "Ketimpangan Sosial & Eksploitasi Pekerja",
+          timecode: "01:06:55 – 01:07:20 & 02:02:56 – 02:03:21",
+          clipIds: ["CLIP-13", "CLIP-14"],
+          text: "Kontras tajam antara korporasi elit Wallace dengan anak-anak panti asuhan Mister Cotton yang dieksploitasi memilah komponen elektronik bekas (`01:07:00`), sementara neon *OFF-WORLD* (`02:03:00`) menegaskan peluang hidup layak hanya terjangkau segelintir golongan."
+        },
+        {
+          no: "04",
+          title: "Krisis Identitas Akibat Rekayasa Memori",
+          timecode: "01:18:00 – 01:18:25",
+          clipIds: ["CLIP-15"],
+          text: "Melalui laboratorium Dr. Ana Stelline yang merancang dan memindai memori buatan (`01:18:00` & `01:21:00`), batas antara pengalaman asli dan data sintetis menjadi kabur sehingga memicu krisis eksistensial pada K."
+        }
+      ]
+    },
+    d3: {
+      title: "D.3 Lima Isu Etika Paling Menonjol",
+      items: [
+        {
+          no: "01",
+          icon: "scale",
+          title: "Status Moral & Hak Asasi AI / *Replicant*",
+          text: "*Replicant* dan AI seperti Joi diperlakukan sebagai properti sekali pakai meski menampilkan empati dan penderitaan."
+        },
+        {
+          no: "02",
+          icon: "heart-handshake",
+          title: "Manipulasi Emosional & Persetujuan Pengguna",
+          text: "Produk pendamping AI dirancang agar pengguna merasa \"spesial\" demi keuntungan komersial tanpa transparansi (UNESCO, 2021)."
+        },
+        {
+          no: "03",
+          icon: "landmark",
+          title: "Monopoli Data & Ketiadaan Akuntabilitas Korporasi",
+          text: "Wallace Corp memonopoli produksi *Replicant*, arsip data, layanan AI, hingga drone bersenjata tanpa pengawasan negara yang efektif."
+        },
+        {
+          no: "04",
+          icon: "crosshair",
+          title: "Senjata Jarak Jauh / Otonom Tanpa Batas Hukum",
+          text: "Eksekusi serangan mematikan lewat perintah suara dan kacamata AR mengaburkan tanggung jawab moral pelaku dan menurunkan ambang batas kekerasan."
+        },
+        {
+          no: "05",
+          icon: "fingerprint",
+          title: "Privasi Data Biometrik & Pengawasan Tanpa Izin",
+          text: "Pemindaian retina, arsip DNA terpusat, dan pelacak fisik melanggar hak privasi serta prinsip perlindungan data pribadi spesifik (UU No. 27 Tahun 2022)."
+        }
+      ]
+    },
+    d4: {
+      title: "D.4 Pihak yang Diuntungkan vs Pihak yang Dirugikan",
+      beneficiaries: [
+        {
+          actor: "Korporasi Monopoli (Wallace Corp)",
+          detail: "menguasai infrastruktur *cloud*, pasar AI Joi, tenaga kerja *Replicant*, pengawasan & persenjataan jarak jauh"
+        },
+        {
+          actor: "Aparat Negara (LAPD)",
+          detail: "efisiensi verifikasi biometrik, pencarian DNA, pemantauan kepatuhan"
+        }
+      ],
+      harmed: [
+        {
+          actor: "Individu Kelas Bawah & Anak Pekerja (Panti Asuhan Mister Cotton)",
+          detail: "kemiskinan struktural, polusi, eksploitasi limbah elektronik"
+        },
+        {
+          actor: "*Replicant* & Pengguna Layanan AI (K, Sapper Morton)",
+          detail: "kehilangan privasi, manipulasi emosional, pengawasan terus-menerus"
+        }
+      ]
+    }
+  },
+
+  /**
+   * Bagian E: E. Fakta vs Fiksi (7 Perbandingan + Filter Status)
+   */
+  sectionE: {
+    filters: ["Semua", "Sudah Ada", "Sebagian", "Belum Realistis"],
+    items: [
+      {
+        no: "01",
+        tech: "Asisten AI Percakapan (Joi)",
+        status: "Sudah Ada",
+        example: "ChatGPT, Gemini, Siri, Character.AI, Replika sudah mampu bercakap personal via *cloud* dan NLP.",
+        ref: "UNESCO (2021); NIST (2023)."
+      },
+      {
+        no: "02",
+        tech: "Pemindaian Biometrik & Basis Data DNA Terpusat (LAPD)",
+        status: "Sudah Ada",
+        example: "Sistem forensik FBI CODIS/NDIS, AFIS/INAFIS, *autogate* imigrasi, serta basis data *cloud* (AWS, Google Cloud, Microsoft Azure).",
+        ref: "Federal Bureau of Investigation (2017)."
+      },
+      {
+        no: "03",
+        tech: "Iklan Digital Terpersonalisasi di Ruang Publik",
+        status: "Sudah Ada",
+        example: "Periklanan terprogram (*programmatic ads*) berbasis profil perilaku di media sosial, mesin pencari, dan papan reklame digital (*DOOH*) bersensor audiens.",
+        ref: "UU No. 27 Tahun 2022; UNESCO (2021)."
+      },
+      {
+        no: "04",
+        tech: "Drone Pengintai & Kendali Jarak Jauh via Kacamata AR",
+        status: "Sebagian",
+        example: "Drone kamera jarak jauh (DJI, UAV militer) dan kacamata AR (Apple Vision Pro, Meta Ray-Ban) sudah tersedia, tetapi kendali senjata otonom penuh via kacamata AR komersial masih dibatasi teknis dan hukum.",
+        ref: "NIST (2023)."
+      },
+      {
+        no: "05",
+        tech: "Penyimpanan Data Arsip dalam Kaca (Bola Memori)",
+        status: "Sebagian",
+        example: "Riset Microsoft Project Silica berhasil menyimpan data arsip *cloud* terabyte dalam pelat kaca kuarsa memakai laser *femtosecond* tahan interferensi elektromagnetik, namun belum berbentuk bola memori instan untuk kesadaran AI.",
+        ref: "Black et al. (2023)."
+      },
+      {
+        no: "06",
+        tech: "AI Hologram Tiga Dimensi Bebas (*Free-space Hologram*) & *Emanator* Berkesadaran",
+        status: "Belum Realistis",
+        example: "Proyeksi hologram padat tanpa layar medium yang peka sentuhan fisik (tetesan hujan) dan berkesadaran menyerupai manusia belum dapat direalisasikan.",
+        ref: "Murni Fiksi Ilmiah."
+      },
+      {
+        no: "07",
+        tech: "Drone Optik Terhubung Implan Saraf (Barracuda) & *Replicant* Biologis Bermemori Implan",
+        status: "Belum Realistis",
+        example: "Meski riset BCI berkembang, mikro-drone tanpa baling-baling yang mengalirkan visual langsung ke otak tunanetra serta manusia buatan organik bermemori tanam belum tersedia secara klinis.",
+        ref: "Murni Fiksi Ilmiah."
+      }
+    ]
+  },
+
+  /**
+   * Bagian H: H. Kesimpulan (Melompat dari E ke H sesuai template lembar tugas)
+   */
+  sectionH: {
+    paragraphs: [
+      {
+        label: "Jawaban Tegas Realisme",
+        text: "Penggambaran ekosistem **AI + IoT + Cloud Computing** dalam *Blade Runner 2049* (2017) bersifat **sebagian realistis** dan relevan sebagai cermin perkembangan teknologi modern. Pada lapisan infrastruktur—seperti pemindaian biometrik terhubung, basis data DNA terpusat di *cloud*, drone pengintai jarak jauh, personalisasi iklan berbasis AI, hingga riset penyimpanan optik kaca—film ini sangat dekat dengan realitas teknologi saat ini dan memperlihatkan secara akurat risiko teknis seperti *single point of failure* pada penyimpanan lokal tanpa *backup* (*Emanator*) maupun kerentanan arsip terhadap bencana (*Blackout*). Namun, pada lapisan *AI berkesadaran penuh*, hologram tiga dimensi bebas ruang, serta integrasi langsung drone optik ke implan saraf, penggambarannya masih tergolong **belum realistis** (fiksi ilmiah)."
+      },
+      {
+        label: "Refleksi Penutup",
+        text: "Pelajaran terpenting dari *Blade Runner 2049* adalah bahwa kecanggihan integrasi AI, IoT, dan Cloud tidak boleh dipisahkan dari tanggung jawab etis, ketahanan sistem cadangan (*disaster recovery*), perlindungan data pribadi, dan pengawasan manusia (*human oversight*). Teknologi seharusnya dirancang untuk menjaga martabat dan kebebasan manusia—bukan menjadi sarana monopoli korporasi yang mengikis privasi serta identitas individu."
+      }
+    ],
+    quote: {
+      text: "Dying for the right cause is the most human thing we can do.",
+      author: "Freysa",
+      source: "*Blade Runner 2049* (2017)"
+    }
+  },
+
+  /**
+   * Bagian I: I. Daftar Pustaka (6 Referensi APA 7 — Hanging Indent)
+   */
+  sectionI: {
+    references: [
+      {
+        text: "Black, R., Canakci, B., Chatzieleftheriou, A., Legtchenko, S., Rowstron, A., & Stefanovici, I. (2023, October 26). *Project Silica: Sustainable cloud archival storage in glass*. Microsoft Research Blog.",
+        url: "https://www.microsoft.com/en-us/research/blog/project-silica-sustainable-cloud-archival-storage-in-glass/"
+      },
+      {
+        text: "Federal Bureau of Investigation. (2017). *CODIS and NDIS fact sheet*. U.S. Department of Justice.",
+        url: "https://www.fbi.gov/how-we-can-help-you/dna-fingerprint-act-of-2005-expungement-policy/codis-and-ndis-fact-sheet"
+      },
+      {
+        text: "National Institute of Standards and Technology. (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)* (NIST AI 100-1). U.S. Department of Commerce.",
+        url: "https://doi.org/10.6028/NIST.AI.100-1"
+      },
+      {
+        text: "Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (Lembaran Negara Republik Indonesia Tahun 2022 Nomor 196, Tambahan Lembaran Negara Republik Indonesia Nomor 6820).",
+        url: ""
+      },
+      {
+        text: "UNESCO. (2021). *Recommendation on the ethics of artificial intelligence*. United Nations Educational, Scientific and Cultural Organization.",
+        url: "https://unesdoc.unesco.org/ark:/48223/pf0000381137"
+      },
+      {
+        text: "Villeneuve, D. (Director). (2017). *Blade Runner 2049* [Film]. Alcon Entertainment; Columbia Pictures.",
+        url: ""
+      }
+    ]
+  }
+};
+</script>
+  <script>
+/**
+ * ============================================================================
+ * SCRIPT.HTML — ENGINE RENDERING, AUTOPLAY OBSERVER & INTERAKTIVITAS
+ * Microsite Analisis Film Blade Runner 2049 (2017) — Kelompok 6 STPN
+ * ============================================================================
+ */
+(function () {
+  'use strict';
+
+  const DATA = window.MICROSITE_DATA;
+  if (!DATA) {
+    console.error('MICROSITE_DATA tidak ditemukan. Pastikan Data.html disertakan sebelum Script.html.');
+    return;
+  }
+
+  const STATE = {
+    filterA: 'Semua',
+    activeFlowStage: 'all',
+    filterE: 'Semua',
+    modalOpen: false,
+    observer: null,
+    uidCounter: 0
+  };
+
+  /* ------------------------------------------------------------------------
+     1. UTILITIES: SAFE HTML, RICH TEXT, CDN URLS & LUCIDE ICONS
+     ------------------------------------------------------------------------ */
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /**
+   * Mengubah markup ringan yang aman (**tebal**, *miring*, `kode`) setelah HTML di-escape.
+   */
+  function formatRichText(str) {
+    let safe = escapeHtml(str);
+    safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-[#18181B]">$1</strong>');
+    safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    safe = safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+    return safe;
+  }
+
+  function primaryUrl(fileName) {
+    return DATA.cdn.primaryBase + fileName + (DATA.cdn.query || '');
+  }
+
+  function fallbackUrl(fileName) {
+    return DATA.cdn.fallbackBase + fileName;
+  }
+
+  function safeCreateIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      try {
+        window.lucide.createIcons();
+      } catch (err) {
+        console.warn('Lucide createIcons warning:', err);
+      }
+    }
+  }
+
+  function nextUid(prefix) {
+    STATE.uidCounter += 1;
+    return prefix + '-' + STATE.uidCounter;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. IMAGE & VIDEO FALLBACK (GitHub Pages v2 -> jsDelivr Commit @c90183f)
+     ------------------------------------------------------------------------ */
+  function renderImgWithFallback(fileName, alt, className) {
+    return (
+      '<img src="' + escapeHtml(primaryUrl(fileName)) + '"' +
+      ' data-fallback="' + escapeHtml(fallbackUrl(fileName)) + '"' +
+      ' data-fallback-img="1"' +
+      ' alt="' + escapeHtml(alt) + '"' +
+      ' class="' + escapeHtml(className || '') + '"' +
+      ' loading="lazy" decoding="async" />'
+    );
+  }
+
+  function bindImageFallbacks(root) {
+    const scope = root || document;
+    scope.querySelectorAll('img[data-fallback-img="1"]').forEach(function (img) {
+      if (img.dataset.boundFallback === '1') return;
+      img.dataset.boundFallback = '1';
+      img.addEventListener('error', function () {
+        if (img.dataset.usedFallback === '1') return;
+        const fb = img.getAttribute('data-fallback');
+        if (fb) {
+          img.dataset.usedFallback = '1';
+          img.src = fb;
+        }
+      });
+    });
+  }
+
+  /**
+   * Membangun pemutar video HTML5 autoplay (muted loop playsinline) dengan
+   * tombol Mute/Unmute, tombol Modal Fullscreen, dan auto-fallback ke GitHub Pages.
+   */
+  function renderClipPlayer(clipId, compact) {
+    const clip = DATA.clips[clipId];
+    if (!clip) {
+      return (
+        '<div class="clip-shell flex items-center justify-center p-4 text-zinc-300 text-xs font-mono-tech">' +
+          'Clip ' + escapeHtml(clipId) + ' tidak ditemukan' +
+        '</div>'
+      );
+    }
+
+    const uid = nextUid('clip');
+    const padClass = compact ? 'text-[10px]' : 'text-[10.5px]';
+
+    return (
+      '<div class="clip-shell" id="' + uid + '-shell">' +
+        '<video id="' + uid + '"' +
+          ' class="auto-clip"' +
+          ' src="' + escapeHtml(primaryUrl(clip.file)) + '"' +
+          ' data-clip-id="' + escapeHtml(clip.id) + '"' +
+          ' data-clip-file="' + escapeHtml(clip.file) + '"' +
+          ' data-fallback="' + escapeHtml(fallbackUrl(clip.file)) + '"' +
+          ' data-used-fallback="0"' +
+          ' autoplay muted loop playsinline preload="metadata"' +
+          ' aria-label="' + escapeHtml(clip.id + ' - ' + clip.label) + '">' +
+        '</video>' +
+
+        '<!-- HUD Atas -->' +
+        '<div class="clip-hud-top">' +
+          '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#C2410C] text-white font-mono-tech ' + padClass + ' font-semibold shadow">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>' +
+            escapeHtml(clip.id) +
+          '</span>' +
+          '<span class="px-2 py-0.5 rounded bg-[#18181B]/85 text-[#F5EFE6] border border-white/15 font-mono-tech ' + padClass + '">' +
+            escapeHtml(clip.timecode) + ' · ' + escapeHtml(clip.duration) +
+          '</span>' +
+        '</div>' +
+
+        '<!-- Indikator Status Bawah Kiri -->' +
+        '<div class="clip-status-pill" data-status-for="' + uid + '">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' +
+          '<span class="status-text">AUTO</span>' +
+        '</div>' +
+
+        '<!-- 2 Tombol Ringkas Bawah Kanan: Suara & Perbesar -->' +
+        '<div class="clip-controls-bottom">' +
+          '<button type="button" class="clip-btn" data-action="toggle-mute" data-target="' + uid + '" title="Aktifkan/Matikan Suara" aria-label="Toggle suara video ' + escapeHtml(clip.id) + '">' +
+            '<i data-lucide="volume-x" class="w-3.5 h-3.5 mute-icon"></i>' +
+            '<span class="mute-label">Mute</span>' +
+          '</button>' +
+          '<button type="button" class="clip-btn" data-action="open-modal" data-clip-id="' + escapeHtml(clip.id) + '" title="Perbesar Video (Fullscreen)" aria-label="Perbesar video ' + escapeHtml(clip.id) + '">' +
+            '<i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>' +
+            '<span>Perbesar</span>' +
+          '</button>' +
+        '</div>' +
+
+        '<!-- Pesan Fallback Error Jika Kedua CDN Gagal -->' +
+        '<div class="clip-error-banner">' +
+          '<i data-lucide="film" class="w-7 h-7 text-amber-400"></i>' +
+          '<div class="font-display text-sm font-bold">' + escapeHtml(clip.id) + ' — ' + escapeHtml(clip.label) + '</div>' +
+          '<div class="font-mono-tech text-[11px] text-zinc-400">Gagal memuat dari GitHub Pages &amp; jsDelivr.</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function bindVideoPlayersAndObserver(root) {
+    const scope = root || document;
+    const videos = scope.querySelectorAll('video.auto-clip');
+
+    // Bersihkan observer lama bila re-render seluruh dokumen / bagian
+    if (!root && STATE.observer) {
+      STATE.observer.disconnect();
+      STATE.observer = null;
+    }
+
+    if (!STATE.observer && 'IntersectionObserver' in window) {
+      STATE.observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            const video = entry.target;
+            const statusPill = document.querySelector('[data-status-for="' + video.id + '"] .status-text');
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.35 && !STATE.modalOpen) {
+              const p = video.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(function () {});
+              }
+              if (statusPill && video.dataset.usedFallback !== '1') {
+                statusPill.textContent = 'PLAY';
+              }
+            } else {
+              if (!video.paused) {
+                video.pause();
+              }
+              if (statusPill && video.dataset.usedFallback !== '1') {
+                statusPill.textContent = 'PAUSE';
+              }
+            }
+          });
+        },
+        { threshold: [0, 0.35, 0.65] }
+      );
+    }
+
+    videos.forEach(function (video) {
+      if (video.dataset.boundVideo !== '1') {
+        video.dataset.boundVideo = '1';
+
+        video.addEventListener('error', function () {
+          const shell = document.getElementById(video.id + '-shell');
+          const statusPill = document.querySelector('[data-status-for="' + video.id + '"] .status-text');
+
+          if (video.dataset.usedFallback !== '1') {
+            video.dataset.usedFallback = '1';
+            const fb = video.getAttribute('data-fallback');
+            if (fb) {
+              video.src = fb;
+              video.load();
+              if (statusPill) statusPill.textContent = 'JSDELIVR';
+              const playPromise = video.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(function () {});
+              }
+              return;
+            }
+          }
+
+          if (shell) {
+            shell.classList.add('has-error');
+          }
+        });
+      }
+
+      if (STATE.observer) {
+        STATE.observer.observe(video);
+      } else {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. MODAL FULLSCREEN VIDEO
+     ------------------------------------------------------------------------ */
+  function openVideoModal(clipId) {
+    const clip = DATA.clips[clipId];
+    if (!clip) return;
+
+    const modal = document.getElementById('video-modal');
+    const modalVideo = document.getElementById('modal-video-el');
+    const errBox = document.getElementById('modal-error-msg');
+    const errDetail = document.getElementById('modal-error-detail');
+    const cdnBadge = document.getElementById('modal-cdn-badge');
+
+    // Jeda semua video autoplay latar belakang agar suara tidak bertumpuk
+    document.querySelectorAll('video.auto-clip').forEach(function (v) {
+      if (!v.paused) v.pause();
+    });
+
+    STATE.modalOpen = true;
+    errBox.classList.add('hidden');
+    errBox.classList.remove('flex');
+    modalVideo.classList.remove('hidden');
+
+    document.getElementById('modal-clip-id').textContent = clip.id;
+    document.getElementById('modal-clip-time').textContent = clip.timecode + ' (' + clip.duration + ')';
+    document.getElementById('modal-clip-title').textContent = clip.label;
+    document.getElementById('modal-clip-used').textContent = 'Dipakai di bagian: ' + clip.usedIn;
+    cdnBadge.textContent = 'GitHub Pages (v2)';
+
+    modalVideo.dataset.usedFallback = '0';
+    modalVideo.dataset.fallback = fallbackUrl(clip.file);
+    modalVideo.src = primaryUrl(clip.file);
+    modalVideo.muted = false;
+    modalVideo.volume = 1;
+    modalVideo.load();
+
+    modal.classList.remove('hidden');
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+
+    const p = modalVideo.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {
+        // Jika browser menolak unmuted autoplay, pengguna bisa klik play di kontrol native
+      });
+    }
+
+    modalVideo.onerror = function () {
+      if (modalVideo.dataset.usedFallback !== '1') {
+        modalVideo.dataset.usedFallback = '1';
+        cdnBadge.textContent = 'jsDelivr Fallback (@c90183f)';
+        modalVideo.src = modalVideo.dataset.fallback;
+        modalVideo.load();
+        const fp = modalVideo.play();
+        if (fp && typeof fp.catch === 'function') fp.catch(function () {});
+      } else {
+        modalVideo.classList.add('hidden');
+        errBox.classList.remove('hidden');
+        errBox.classList.add('flex');
+        errDetail.textContent = clip.file;
+      }
+    };
+
+    safeCreateIcons();
+  }
+
+  function closeVideoModal() {
+    const modal = document.getElementById('video-modal');
+    const modalVideo = document.getElementById('modal-video-el');
+    if (!modal || !STATE.modalOpen) return;
+
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+
+    modal.classList.remove('is-open');
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+    STATE.modalOpen = false;
+
+    // Lanjutkan autoplay untuk video yang sedang terlihat di viewport
+    document.querySelectorAll('video.auto-clip').forEach(function (v) {
+      const rect = v.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      if (rect.height > 0 && visibleHeight / rect.height >= 0.35) {
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. RENDER KOMPONEN SECTION DIVIDER (PARTIAL 35-40% + CLIP-PATH)
+     ------------------------------------------------------------------------ */
+  function renderDivider(key, headingId) {
+    const d = DATA.dividers[key];
+    const imgFile = DATA.images[d.bg];
+
+    return (
+      '<div class="section-divider">' +
+        '<div class="divider-accent-line" aria-hidden="true"></div>' +
+        '<div class="divider-media" aria-hidden="true">' +
+          renderImgWithFallback(imgFile, d.title, '') +
+          '<div class="divider-media-mask"></div>' +
+        '</div>' +
+        '<div class="divider-copy px-6 sm:px-9 py-6 sm:py-8">' +
+          '<div class="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold tracking-widest uppercase text-[#C2410C] mb-2">' +
+            '<span class="w-5 h-[2px] bg-[#C2410C] inline-block"></span>' +
+            escapeHtml(d.code) +
+          '</div>' +
+          '<h2 id="' + escapeHtml(headingId) + '" class="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-bold tracking-tight text-[#18181B] leading-tight">' +
+            escapeHtml(d.title) +
+          '</h2>' +
+          '<p class="mt-2.5 text-sm sm:text-[15px] text-[#52525B] max-w-2xl leading-relaxed">' +
+            formatRichText(d.subtitle) +
+          '</p>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     5. RENDER BAGIAN 0: HERO EDITORIAL & ANGGOTA KELOMPOK 6
+     ------------------------------------------------------------------------ */
+  function renderHero() {
+    const h = DATA.hero;
+    const membersHtml = h.members
+      .map(function (m) {
+        return (
+          '<div class="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl bg-[#FAF6F0]/95 border border-[#E4D7C5] hover:border-[#C2410C] transition-colors">' +
+            '<span class="w-8 h-8 rounded-full bg-[#C2410C] text-[#FFFDF9] font-display font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">' +
+              escapeHtml(m.no) +
+            '</span>' +
+            '<div class="min-w-0">' +
+              '<div class="font-semibold text-[13.5px] text-[#18181B] truncate">' + escapeHtml(m.name) + '</div>' +
+              '<div class="font-mono-tech text-[11.5px] text-[#0E7490] font-medium">' + escapeHtml(m.nit) + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    const html =
+      '<div class="hero-editorial rounded-2xl sm:rounded-3xl">' +
+        '<!-- Partial Background Image Kanan (40-44% Desktop, Pita Atas 185px Mobile) -->' +
+        '<div class="hero-bg-wrap" aria-hidden="true">' +
+          renderImgWithFallback(DATA.images.heroBg, 'Blade Runner 2049 Editorial Background', '') +
+          '<div class="hero-bg-mask"></div>' +
+        '</div>' +
+
+        '<!-- Konten Editorial Kiri -->' +
+        '<div class="hero-content-col p-6 sm:p-9 lg:p-11">' +
+          '<div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18181B] text-[#FFFDF9] font-mono-tech text-[10.5px] sm:text-[11px] font-semibold tracking-wider uppercase mb-5 shadow-sm">' +
+            '<span class="w-2 h-2 rounded-full bg-[#D97706]"></span>' +
+            '<span>' + escapeHtml(h.badge) + '</span>' +
+          '</div>' +
+
+          '<h1 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#18181B] leading-[1.12]">' +
+            formatRichText(h.title) +
+          '</h1>' +
+
+          '<p class="mt-3.5 text-base sm:text-lg font-medium text-[#3F3F46] leading-relaxed max-w-2xl">' +
+            escapeHtml(h.subtitle) +
+          '</p>' +
+
+          '<div class="mt-4 flex flex-wrap items-center gap-2 text-xs">' +
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#ECFEFF] border border-[#A5F3FC] text-[#0E7490] font-mono-tech font-medium">' +
+              '<i data-lucide="film" class="w-3.5 h-3.5"></i> 15 Klip Video Autoplay' +
+            '</span>' +
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] font-mono-tech font-medium">' +
+              '<i data-lucide="book-open" class="w-3.5 h-3.5"></i> 6 Referensi APA 7' +
+            '</span>' +
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F5EFE6] border border-[#D4C2AA] text-[#18181B] font-mono-tech font-medium">' +
+              '<i data-lucide="building" class="w-3.5 h-3.5"></i> ' + escapeHtml(h.institution) +
+            '</span>' +
+          '</div>' +
+
+          '<p class="mt-3 text-xs text-[#52525B]">' + formatRichText(h.referenceNote) + '</p>' +
+
+          '<!-- Daftar 8 Anggota Kelompok 6 (Grid 2 Kolom, Nomor Bulat Oranye 01-08) -->' +
+          '<div class="mt-7 pt-6 border-t border-[#E4D7C5]">' +
+            '<div class="flex items-center justify-between gap-2 mb-3.5">' +
+              '<h2 class="font-display text-sm font-bold uppercase tracking-wider text-[#18181B] flex items-center gap-2">' +
+                '<i data-lucide="users" class="w-4 h-4 text-[#C2410C]"></i>' +
+                'Anggota ' + escapeHtml(h.group) +
+              '</h2>' +
+              '<span class="font-mono-tech text-[11px] text-[#52525B]">' + escapeHtml(h.course) + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+              membersHtml +
+            '</div>' +
+          '</div>' +
+
+          '<div class="mt-6 flex flex-wrap gap-3">' +
+            '<a href="#daftar-isi" data-scroll class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-sm font-semibold hover:bg-[#9A3412] transition-colors shadow-sm">' +
+              '<i data-lucide="compass" class="w-4 h-4"></i>' +
+              '<span>Mulai Membaca</span>' +
+            '</a>' +
+            '<a href="#bagian-a" data-scroll class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFDF9] border border-[#18181B] text-[#18181B] text-sm font-semibold hover:bg-[#18181B] hover:text-white transition-colors">' +
+              '<i data-lucide="play-circle" class="w-4 h-4"></i>' +
+              '<span>Langsung ke Bagian A</span>' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('hero-container').innerHTML = html;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. RENDER BAGIAN 1: DAFTAR ISI INTERAKTIF
+     ------------------------------------------------------------------------ */
+  function renderToc() {
+    const rowsHtml = DATA.toc
+      .map(function (item) {
+        return (
+          '<a href="' + escapeHtml(item.href) + '" data-scroll class="toc-row group">' +
+            '<span class="w-8 h-8 rounded-full bg-[#18181B] text-[#FFFDF9] group-hover:bg-[#C2410C] font-display font-bold text-xs flex items-center justify-center shrink-0 transition-colors">' +
+              escapeHtml(item.no) +
+            '</span>' +
+            '<span class="font-display font-bold text-[15px] text-[#18181B] group-hover:text-[#C2410C] transition-colors">' +
+              escapeHtml(item.label) +
+            '</span>' +
+            '<span class="toc-leader hidden sm:block" aria-hidden="true"></span>' +
+            '<span class="hidden sm:inline font-mono-tech text-[11px] text-[#52525B] shrink-0">' +
+              escapeHtml(item.meta) +
+            '</span>' +
+            '<i data-lucide="arrow-up-right" class="w-4 h-4 text-[#C2410C] shrink-0 ml-auto sm:ml-0 opacity-70 group-hover:opacity-100 transition-opacity"></i>' +
+          '</a>'
+        );
+      })
+      .join('');
+
+    const html =
+      '<div class="circuit-frame rounded-2xl p-6 sm:p-8">' +
+        '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-4 border-b border-[#E4D7C5]">' +
+          '<div>' +
+            '<div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#C2410C] font-semibold">Navigasi Majalah</div>' +
+            '<h2 class="font-display text-2xl font-bold text-[#18181B] mt-0.5">Daftar Isi Interaktif</h2>' +
+          '</div>' +
+          '<p class="text-xs text-[#52525B] font-mono-tech">Klik baris mana saja untuk berpindah langsung ke bagian terkait.</p>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1">' +
+          rowsHtml +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('toc-container').innerHTML = html;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. RENDER BAGIAN 2: 1.1 IDENTITAS FILM & SINOPSIS (POSTER UTUH 2:3)
+     ------------------------------------------------------------------------ */
+  function renderFilmIdentity() {
+    const f = DATA.film;
+    const metaRowsHtml = f.metadata
+      .map(function (row) {
+        return (
+          '<div class="flex items-start gap-3.5 py-2.5 border-b border-[#EFE7DA] last:border-b-0">' +
+            '<span class="w-8 h-8 rounded-full bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] flex items-center justify-center shrink-0 mt-0.5">' +
+              '<i data-lucide="' + escapeHtml(row.icon) + '" class="w-4 h-4"></i>' +
+            '</span>' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="font-mono-tech text-[10.5px] uppercase tracking-wider text-[#52525B] font-semibold">' +
+                escapeHtml(row.label) +
+              '</div>' +
+              '<div class="text-[14.5px] text-[#18181B] font-medium leading-snug mt-0.5">' +
+                formatRichText(row.value) +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    const html =
+      '<div class="space-y-6">' +
+        '<!-- Kartu 1.1 Identitas Film: Poster 2:3 Utuh di Kiri + Metadata Berikon di Kanan -->' +
+        '<div class="editorial-card rounded-2xl p-6 sm:p-8">' +
+          '<div class="flex items-center justify-between flex-wrap gap-2 pb-5 mb-6 border-b border-[#E4D7C5]">' +
+            '<div>' +
+              '<div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#0E7490] font-semibold">Bagian Pengantar</div>' +
+              '<h2 class="font-display text-2xl sm:text-3xl font-bold text-[#18181B] mt-0.5">' + escapeHtml(f.sectionTitle) + '</h2>' +
+            '</div>' +
+            '<span class="px-3 py-1 rounded-full bg-[#18181B] text-[#FFFDF9] font-mono-tech text-[11px]">Sci-Fi • Neo-Noir • 2017</span>' +
+          '</div>' +
+
+          '<div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">' +
+            '<!-- Kolom Kiri: Poster Utuh 2:3 -->' +
+            '<div class="lg:col-span-4 max-w-xs mx-auto lg:max-w-none w-full">' +
+              '<div class="poster-frame">' +
+                renderImgWithFallback(DATA.images.poster, 'Poster Film Blade Runner 2049 (2017)', '') +
+              '</div>' +
+              '<p class="mt-2.5 text-center font-mono-tech text-[11px] text-[#52525B]">' +
+                formatRichText(f.posterCaption) +
+              '</p>' +
+            '</div>' +
+
+            '<!-- Kolom Kanan: Daftar Metadata Berikon Bulat -->' +
+            '<div class="lg:col-span-8">' +
+              '<div class="divide-y-0">' + metaRowsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<!-- Layout 2 Kolom Editorial: Sinopsis vs Latar Belakang & Tujuan -->' +
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">' +
+          '<article class="editorial-card editorial-card-hover rounded-2xl p-6 sm:p-7 flex flex-col">' +
+            '<div class="flex items-center gap-2.5 mb-3">' +
+              '<span class="w-8 h-8 rounded-lg bg-[#C2410C] text-white flex items-center justify-center">' +
+                '<i data-lucide="book-open" class="w-4 h-4"></i>' +
+              '</span>' +
+              '<h3 class="font-display text-lg font-bold text-[#18181B]">Sinopsis</h3>' +
+            '</div>' +
+            '<p class="text-[15px] text-[#27272A] leading-relaxed">' + formatRichText(f.synopsis) + '</p>' +
+          '</article>' +
+
+          '<div class="space-y-6">' +
+            '<article class="editorial-card editorial-card-hover rounded-2xl p-6 sm:p-7">' +
+              '<div class="flex items-center gap-2.5 mb-3">' +
+                '<span class="w-8 h-8 rounded-lg bg-[#0E7490] text-white flex items-center justify-center">' +
+                  '<i data-lucide="layers" class="w-4 h-4"></i>' +
+                '</span>' +
+                '<h3 class="font-display text-lg font-bold text-[#18181B]">Latar Belakang &amp; Relevansi</h3>' +
+              '</div>' +
+              '<p class="text-[15px] text-[#27272A] leading-relaxed">' + formatRichText(f.background) + '</p>' +
+            '</article>' +
+
+            '<article class="editorial-card editorial-card-hover rounded-2xl p-6 sm:p-7 border-l-4 border-l-[#D97706]">' +
+              '<div class="flex items-center gap-2.5 mb-3">' +
+                '<span class="w-8 h-8 rounded-lg bg-[#18181B] text-[#FFFDF9] flex items-center justify-center">' +
+                  '<i data-lucide="target" class="w-4 h-4"></i>' +
+                '</span>' +
+                '<h3 class="font-display text-lg font-bold text-[#18181B]">Tujuan &amp; Ruang Lingkup</h3>' +
+              '</div>' +
+              '<p class="text-[15px] text-[#27272A] leading-relaxed">' + formatRichText(f.scope) + '</p>' +
+            '</article>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('film-identity-container').innerHTML = html;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. RENDER BAGIAN A: ZIGZAG VISUAL CARDS + FILTER TABS
+     ------------------------------------------------------------------------ */
+  function renderSectionA() {
+    const container = document.getElementById('section-a-container');
+    const items = DATA.sectionA.items;
+    const filtered = STATE.filterA === 'Semua'
+      ? items
+      : items.filter(function (item) { return item.layer === STATE.filterA; });
+
+    const counts = {
+      Semua: items.length,
+      AI: items.filter(function (i) { return i.layer === 'AI'; }).length,
+      IoT: items.filter(function (i) { return i.layer === 'IoT'; }).length,
+      Cloud: items.filter(function (i) { return i.layer === 'Cloud'; }).length
+    };
+
+    const filtersHtml = [
+      { key: 'Semua', label: 'Semua (' + counts.Semua + ')' },
+      { key: 'AI', label: 'AI (' + counts.AI + ')' },
+      { key: 'IoT', label: 'IoT (' + counts.IoT + ')' },
+      { key: 'Cloud', label: 'Cloud (' + counts.Cloud + ')' }
+    ]
+      .map(function (tab) {
+        const active = STATE.filterA === tab.key ? ' is-active' : '';
+        return (
+          '<button type="button" class="filter-pill' + active + '" data-filter-a="' + escapeHtml(tab.key) + '">' +
+            escapeHtml(tab.label) +
+          '</button>'
+        );
+      })
+      .join('');
+
+    let lastLayerHeader = '';
+    const cardsHtml = filtered
+      .map(function (item, idx) {
+        const isReversed = idx % 2 === 1;
+        let groupBanner = '';
+
+        if (item.layerTitle !== lastLayerHeader) {
+          lastLayerHeader = item.layerTitle;
+          const barColor = item.layer === 'AI' ? 'bg-[#C2410C]' : (item.layer === 'IoT' ? 'bg-[#0E7490]' : 'bg-[#18181B]');
+          groupBanner =
+            '<div class="flex items-center gap-3 pt-2">' +
+              '<span class="w-2.5 h-7 rounded-full ' + barColor + ' shrink-0"></span>' +
+              '<h3 class="font-display text-xl sm:text-2xl font-bold text-[#18181B]">' + escapeHtml(item.layerTitle) + '</h3>' +
+              '<span class="flex-1 h-px bg-[#D4C2AA] hidden sm:block"></span>' +
+            '</div>';
+        }
+
+        const statusClass = item.status === 'Eksplisit'
+          ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
+          : 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]';
+
+        const layerBadgeClass = item.layer === 'AI'
+          ? 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]'
+          : (item.layer === 'IoT'
+              ? 'bg-[#ECFEFF] text-[#0E7490] border-[#A5F3FC]'
+              : 'bg-[#F4F4F5] text-[#18181B] border-[#D4D4D8]');
+
+        const mediaOrder = isReversed ? 'lg:order-2' : 'lg:order-1';
+        const copyOrder = isReversed ? 'lg:order-1' : 'lg:order-2';
+
+        return (
+          groupBanner +
+          '<article class="editorial-card editorial-card-hover rounded-2xl p-5 sm:p-6 lg:p-7">' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">' +
+              '<!-- Kolom Video Autoplay -->' +
+              '<div class="lg:col-span-6 ' + mediaOrder + '">' +
+                renderClipPlayer(item.clipId, false) +
+              '</div>' +
+
+              '<!-- Kolom Konten Editorial -->' +
+              '<div class="lg:col-span-6 ' + copyOrder + ' flex flex-col gap-3.5">' +
+                '<div class="flex items-start gap-3.5">' +
+                  '<div class="font-display text-4xl sm:text-5xl font-bold leading-none text-[#C2410C]/85 select-none shrink-0">' +
+                    escapeHtml(item.no) +
+                  '</div>' +
+                  '<div class="min-w-0 flex-1">' +
+                    '<div class="flex flex-wrap items-center gap-2 mb-1.5">' +
+                      '<span class="px-2 py-0.5 rounded border font-mono-tech text-[10.5px] font-semibold ' + layerBadgeClass + '">' +
+                        escapeHtml(item.layer) + ' · ' + escapeHtml(item.id) +
+                      '</span>' +
+                      '<span class="px-2 py-0.5 rounded border font-mono-tech text-[10.5px] font-semibold ' + statusClass + '">' +
+                        escapeHtml(item.status) +
+                      '</span>' +
+                      '<span class="px-2 py-0.5 rounded bg-[#18181B] text-[#FFFDF9] font-mono-tech text-[10.5px]">' +
+                        escapeHtml(item.timecode) + ' (' + escapeHtml(item.duration) + ')' +
+                      '</span>' +
+                    '</div>' +
+                    '<h4 class="font-display text-lg sm:text-xl font-bold text-[#18181B] leading-snug">' +
+                      formatRichText(item.title) +
+                    '</h4>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="tech-tape">' +
+                  '<span class="font-semibold text-[#18181B]">Klasifikasi:</span> ' +
+                  escapeHtml(item.classification) +
+                '</div>' +
+
+                '<p class="text-[15px] text-[#27272A] leading-relaxed">' +
+                  formatRichText(item.description) +
+                '</p>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    container.innerHTML =
+      '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFDF9] border border-[#E4D7C5] rounded-2xl p-4">' +
+        '<div class="flex flex-wrap items-center gap-2">' + filtersHtml + '</div>' +
+        '<div class="font-mono-tech text-[11px] text-[#52525B]">' +
+          'Menampilkan <strong class="text-[#18181B]">' + filtered.length + '</strong> dari 9 cuplikan teknologi' +
+        '</div>' +
+      '</div>' +
+      '<div class="space-y-6">' + cardsHtml + '</div>';
+
+    container.querySelectorAll('[data-filter-a]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        STATE.filterA = btn.getAttribute('data-filter-a');
+        renderSectionA();
+        bindVideoPlayersAndObserver(container);
+        safeCreateIcons();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. RENDER BAGIAN B: 3 ADEGAN KUNCI ZIGZAG + SELECTOR 5 TAHAP + TABEL
+     ------------------------------------------------------------------------ */
+  function renderSectionB() {
+    const container = document.getElementById('section-b-container');
+    const b = DATA.sectionB;
+
+    const stageTabsHtml =
+      '<button type="button" class="flow-tab' + (STATE.activeFlowStage === 'all' ? ' is-active' : '') + '" data-flow-stage="all">' +
+        '<i data-lucide="workflow" class="w-3.5 h-3.5"></i><span>Semua Tahap</span>' +
+      '</button>' +
+      b.stages
+        .map(function (st, i) {
+          const isActive = STATE.activeFlowStage === st.key ? ' is-active' : '';
+          return (
+            '<span class="text-[#A8A29E] hidden sm:inline" aria-hidden="true">→</span>' +
+            '<button type="button" class="flow-tab' + isActive + '" data-flow-stage="' + escapeHtml(st.key) + '">' +
+              '<i data-lucide="' + escapeHtml(st.icon) + '" class="w-3.5 h-3.5"></i>' +
+              '<span>' + escapeHtml(st.label) + '</span>' +
+            '</button>'
+          );
+        })
+        .join('');
+
+    const sceneCardsHtml = b.scenes
+      .map(function (scene, idx) {
+        const isReversed = idx % 2 === 1;
+        const mediaOrder = isReversed ? 'lg:order-2' : 'lg:order-1';
+        const copyOrder = isReversed ? 'lg:order-1' : 'lg:order-2';
+
+        const stepsHtml = b.stages
+          .map(function (st, sIdx) {
+            let stateClass = '';
+            if (STATE.activeFlowStage !== 'all') {
+              stateClass = STATE.activeFlowStage === st.key ? ' is-highlighted' : ' is-dimmed';
+            }
+            return (
+              '<div class="flow-step-item' + stateClass + '">' +
+                '<div class="flex items-center gap-2 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">' +
+                  '<span class="w-5 h-5 rounded-full bg-[#18181B] text-[#FFFDF9] flex items-center justify-center text-[10px]">' + (sIdx + 1) + '</span>' +
+                  escapeHtml(st.label) +
+                '</div>' +
+                '<p class="mt-1 text-[14px] text-[#27272A] leading-relaxed">' + formatRichText(scene.flow[st.key]) + '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        return (
+          '<article class="editorial-card rounded-2xl p-5 sm:p-7 space-y-5">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E4D7C5]">' +
+              '<div class="flex items-center gap-3">' +
+                '<span class="px-2.5 py-1 rounded-lg bg-[#C2410C] text-white font-mono-tech text-xs font-bold shrink-0">' +
+                  escapeHtml(scene.code) +
+                '</span>' +
+                '<h3 class="font-display text-lg sm:text-xl font-bold text-[#18181B] leading-snug">' +
+                  escapeHtml(scene.title) +
+                '</h3>' +
+              '</div>' +
+              '<span class="px-2.5 py-1 rounded bg-[#18181B] text-[#FFFDF9] font-mono-tech text-[11px] shrink-0 self-start sm:self-center">' +
+                escapeHtml(scene.timecode) +
+              '</span>' +
+            '</div>' +
+
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">' +
+              '<div class="lg:col-span-5 ' + mediaOrder + ' space-y-4">' +
+                renderClipPlayer(scene.clipId, false) +
+                '<div class="rounded-xl bg-[#FFF7ED] border border-[#FED7AA] border-l-4 border-l-[#C2410C] p-4">' +
+                  '<div class="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5 mb-1.5">' +
+                    '<i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>' +
+                    'Peran bagi Cerita' +
+                  '</div>' +
+                  '<p class="text-[14px] text-[#27272A] leading-relaxed">' + formatRichText(scene.role) + '</p>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="lg:col-span-7 ' + copyOrder + ' space-y-2.5">' +
+                stepsHtml +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    // Tabel Ringkasan Pemetaan Alur
+    const colHighlight = function (key) {
+      return STATE.activeFlowStage === key ? ' bg-[#FFF7ED]' : '';
+    };
+    const thHighlight = function (key) {
+      return STATE.activeFlowStage === key ? ' bg-[#C2410C] text-white' : ' bg-[#18181B] text-[#FFFDF9]';
+    };
+
+    const tableRowsHtml = b.scenes
+      .map(function (scene) {
+        return (
+          '<tr class="border-b border-[#E4D7C5] last:border-b-0 align-top">' +
+            '<td class="p-3.5 font-semibold text-[#18181B] min-w-[175px] bg-[#FAF6F0]">' +
+              '<span class="font-mono-tech text-[11px] text-[#C2410C] block">' + escapeHtml(scene.code) + ' · ' + escapeHtml(scene.timecode) + '</span>' +
+              '<span class="text-[13px] leading-snug">' + escapeHtml(scene.title) + '</span>' +
+            '</td>' +
+            '<td class="p-3.5 text-[12.5px] leading-relaxed min-w-[170px]' + colHighlight('iot') + '">' + formatRichText(scene.flow.iot) + '</td>' +
+            '<td class="p-3.5 text-[12.5px] leading-relaxed min-w-[160px]' + colHighlight('network') + '">' + formatRichText(scene.flow.network) + '</td>' +
+            '<td class="p-3.5 text-[12.5px] leading-relaxed min-w-[170px]' + colHighlight('cloud') + '">' + formatRichText(scene.flow.cloud) + '</td>' +
+            '<td class="p-3.5 text-[12.5px] leading-relaxed min-w-[170px]' + colHighlight('ai') + '">' + formatRichText(scene.flow.ai) + '</td>' +
+            '<td class="p-3.5 text-[12.5px] leading-relaxed min-w-[170px]' + colHighlight('action') + '">' + formatRichText(scene.flow.action) + '</td>' +
+            '<td class="p-3.5 text-[12.5px] leading-relaxed min-w-[190px] bg-[#FAF6F0]/60">' + formatRichText(scene.role) + '</td>' +
+          '</tr>'
+        );
+      })
+      .join('');
+
+    container.innerHTML =
+      '<!-- Selector Tab Alur Interaktif 5 Tahap -->' +
+      '<div class="editorial-card rounded-2xl p-4 sm:p-5">' +
+        '<div class="font-mono-tech text-[11px] uppercase tracking-wider text-[#52525B] mb-3 font-semibold">' +
+          'Sorot Tahap Alur Integrasi (Klik untuk memfokuskan):' +
+        '</div>' +
+        '<div class="flex flex-wrap items-center gap-2">' + stageTabsHtml + '</div>' +
+      '</div>' +
+
+      '<!-- 3 Kartu Adegan Kunci -->' +
+      '<div class="space-y-6">' + sceneCardsHtml + '</div>' +
+
+      '<!-- Tabel Ringkasan Pemetaan Alur -->' +
+      '<div class="editorial-card rounded-2xl overflow-hidden">' +
+        '<div class="px-5 sm:px-6 py-4 bg-[#FAF6F0] border-b border-[#E4D7C5] flex items-center justify-between flex-wrap gap-2">' +
+          '<h3 class="font-display text-lg font-bold text-[#18181B] flex items-center gap-2">' +
+            '<i data-lucide="table-2" class="w-4 h-4 text-[#C2410C]"></i>' +
+            'Tabel Ringkasan Pemetaan Alur (B.1 – B.3)' +
+          '</h3>' +
+          '<span class="font-mono-tech text-[11px] text-[#52525B]">Geser tabel secara horizontal pada layar kecil →</span>' +
+        '</div>' +
+        '<div class="table-scroll">' +
+          '<table class="w-full text-left border-collapse">' +
+            '<thead>' +
+              '<tr class="font-mono-tech text-[11px] uppercase tracking-wider">' +
+                '<th class="p-3.5 bg-[#18181B] text-[#FFFDF9]">Adegan &amp; Waktu</th>' +
+                '<th class="p-3.5' + thHighlight('iot') + '">Sensor/IoT</th>' +
+                '<th class="p-3.5' + thHighlight('network') + '">Jaringan</th>' +
+                '<th class="p-3.5' + thHighlight('cloud') + '">Cloud/Backend</th>' +
+                '<th class="p-3.5' + thHighlight('ai') + '">AI</th>' +
+                '<th class="p-3.5' + thHighlight('action') + '">Aksi</th>' +
+                '<th class="p-3.5 bg-[#18181B] text-[#FFFDF9]">Peran Cerita</th>' +
+              '</tr>' +
+            '</thead>' +
+            '<tbody>' + tableRowsHtml + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+
+    container.querySelectorAll('[data-flow-stage]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        STATE.activeFlowStage = btn.getAttribute('data-flow-stage');
+        renderSectionB();
+        bindVideoPlayersAndObserver(container);
+        safeCreateIcons();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. RENDER BAGIAN C: EVALUASI KINERJA (C.1: 4 ASPEK | C.2: 3 KRITIS)
+     ------------------------------------------------------------------------ */
+  function renderSectionC() {
+    const c = DATA.sectionC;
+
+    const c1CardsHtml = c.c1Items
+      .map(function (item, idx) {
+        const isReversed = idx % 2 === 1;
+        const mediaOrder = isReversed ? 'lg:order-2' : 'lg:order-1';
+        const copyOrder = isReversed ? 'lg:order-1' : 'lg:order-2';
+
+        return (
+          '<article class="editorial-card editorial-card-hover rounded-2xl p-5 sm:p-6">' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">' +
+              '<div class="lg:col-span-5 ' + mediaOrder + '">' +
+                renderClipPlayer(item.clipId, false) +
+              '</div>' +
+              '<div class="lg:col-span-7 ' + copyOrder + ' space-y-3">' +
+                '<div class="flex items-start gap-3">' +
+                  '<span class="font-display text-3xl sm:text-4xl font-bold text-[#C2410C]/85 leading-none shrink-0">' +
+                    escapeHtml(item.no) +
+                  '</span>' +
+                  '<div>' +
+                    '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#18181B] text-[#FFFDF9] font-mono-tech text-[10.5px] mb-1.5">' +
+                      '<i data-lucide="' + escapeHtml(item.icon) + '" class="w-3 h-3 text-amber-300"></i>' +
+                      escapeHtml(item.timecode) +
+                    '</span>' +
+                    '<h4 class="font-display text-xl font-bold text-[#18181B]">' + formatRichText(item.title) + '</h4>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="text-[15px] text-[#27272A] leading-relaxed">' + formatRichText(item.analysis) + '</p>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    const c2CardsHtml = c.c2Items
+      .map(function (item) {
+        const videosGridClass = item.clipIds.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
+        const videosHtml = item.clipIds
+          .map(function (cid) { return renderClipPlayer(cid, true); })
+          .join('');
+
+        const subpointsHtml = item.subpoints
+          .map(function (sp) {
+            return (
+              '<div class="p-3.5 rounded-xl bg-[#FAF6F0] border border-[#E4D7C5]">' +
+                '<div class="font-mono-tech text-[11px] font-bold text-[#0E7490] mb-1">' + escapeHtml(sp.label) + '</div>' +
+                '<p class="text-[14.5px] text-[#27272A] leading-relaxed">' + formatRichText(sp.text) + '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        return (
+          '<article class="circuit-frame rounded-2xl p-5 sm:p-7 space-y-5">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E4D7C5]">' +
+              '<div class="flex items-center gap-3">' +
+                '<span class="w-10 h-10 rounded-full bg-[#C2410C] text-white font-display font-bold text-sm flex items-center justify-center shrink-0">' +
+                  escapeHtml(item.no) +
+                '</span>' +
+                '<div>' +
+                  '<h4 class="font-display text-xl font-bold text-[#18181B]">' + formatRichText(item.title) + '</h4>' +
+                  '<div class="font-mono-tech text-[11px] text-[#52525B]">' + escapeHtml(item.timecode) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFEFF] border border-[#A5F3FC] text-[#0E7490] font-mono-tech text-[11px] font-semibold self-start sm:self-center">' +
+                '<i data-lucide="' + escapeHtml(item.icon) + '" class="w-3.5 h-3.5"></i> Aspek Kritis' +
+              '</span>' +
+            '</div>' +
+
+            '<div class="grid ' + videosGridClass + ' gap-4">' + videosHtml + '</div>' +
+            '<div class="grid ' + (item.subpoints.length >= 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 md:grid-cols-2') + ' gap-3.5">' + subpointsHtml + '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    document.getElementById('section-c-container').innerHTML =
+      '<div class="space-y-5">' +
+        '<div>' +
+          '<h3 class="font-display text-2xl font-bold text-[#18181B]">' + escapeHtml(c.c1Title) + '</h3>' +
+          '<p class="text-sm text-[#52525B] mt-1">' + escapeHtml(c.c1Subtitle) + '</p>' +
+        '</div>' +
+        '<div class="space-y-5">' + c1CardsHtml + '</div>' +
+      '</div>' +
+
+      '<div class="space-y-5">' +
+        '<div>' +
+          '<h3 class="font-display text-2xl font-bold text-[#18181B]">' + escapeHtml(c.c2Title) + '</h3>' +
+          '<p class="text-sm text-[#52525B] mt-1">' + escapeHtml(c.c2Subtitle) + '</p>' +
+        '</div>' +
+        '<div class="space-y-6">' + c2CardsHtml + '</div>' +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------------
+     11. RENDER BAGIAN D: DAMPAK SOSIAL & ETIKA (D.1 – D.4)
+     ------------------------------------------------------------------------ */
+  function renderSectionD() {
+    const d = DATA.sectionD;
+
+    const d2CardsHtml = d.d2.items
+      .map(function (item) {
+        const videoGrid = item.clipIds.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
+        const videosHtml = item.clipIds
+          .map(function (cid) { return renderClipPlayer(cid, true); })
+          .join('');
+
+        return (
+          '<article class="editorial-card editorial-card-hover rounded-2xl p-5 sm:p-6 flex flex-col gap-4">' +
+            '<div class="flex items-start gap-3">' +
+              '<span class="w-9 h-9 rounded-full bg-[#C2410C] text-white font-display font-bold text-sm flex items-center justify-center shrink-0">' +
+                escapeHtml(item.no) +
+              '</span>' +
+              '<div>' +
+                '<div class="font-mono-tech text-[10.5px] text-[#0E7490] font-semibold">' + escapeHtml(item.timecode) + '</div>' +
+                '<h4 class="font-display text-lg font-bold text-[#18181B] leading-snug">' + escapeHtml(item.title) + '</h4>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid ' + videoGrid + ' gap-3">' + videosHtml + '</div>' +
+            '<p class="text-[14.5px] text-[#27272A] leading-relaxed">' + formatRichText(item.text) + '</p>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    const d3CardsHtml = d.d3.items
+      .map(function (item) {
+        return (
+          '<article class="editorial-card editorial-card-hover rounded-2xl p-5 flex flex-col gap-3">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="w-9 h-9 rounded-full bg-[#18181B] text-[#FFFDF9] flex items-center justify-center">' +
+                '<i data-lucide="' + escapeHtml(item.icon) + '" class="w-4 h-4 text-amber-300"></i>' +
+              '</span>' +
+              '<span class="font-display text-2xl font-bold text-[#C2410C]/40 leading-none">' + escapeHtml(item.no) + '</span>' +
+            '</div>' +
+            '<h4 class="font-display text-base font-bold text-[#18181B] leading-snug">' + formatRichText(item.title) + '</h4>' +
+            '<p class="text-[14px] text-[#27272A] leading-relaxed">' + formatRichText(item.text) + '</p>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    const beneficiariesHtml = d.d4.beneficiaries
+      .map(function (b) {
+        return (
+          '<div class="p-4 rounded-xl bg-[#F0FDF4] border border-[#BBF7D0]">' +
+            '<div class="font-display font-bold text-[15px] text-[#166534]">' + formatRichText(b.actor) + '</div>' +
+            '<p class="text-[14px] text-[#27272A] mt-1 leading-relaxed">' + formatRichText(b.detail) + '</p>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    const harmedHtml = d.d4.harmed
+      .map(function (h) {
+        return (
+          '<div class="p-4 rounded-xl bg-[#FEF2F2] border border-[#FECACA]">' +
+            '<div class="font-display font-bold text-[15px] text-[#991B1B]">' + formatRichText(h.actor) + '</div>' +
+            '<p class="text-[14px] text-[#27272A] mt-1 leading-relaxed">' + formatRichText(h.detail) + '</p>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    document.getElementById('section-d-container').innerHTML =
+      '<!-- D.1 Persepsi & Kewaspadaan Penonton -->' +
+      '<div class="space-y-4">' +
+        '<h3 class="font-display text-2xl font-bold text-[#18181B]">' + escapeHtml(d.d1.title) + '</h3>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-5">' +
+          '<article class="editorial-card rounded-2xl p-6 border-t-4 border-t-[#0E7490]">' +
+            '<div class="flex items-center gap-2 font-display font-bold text-lg text-[#0E7490] mb-2">' +
+              '<i data-lucide="shield-check" class="w-5 h-5"></i>' +
+              escapeHtml(d.d1.positiveTitle) +
+            '</div>' +
+            '<p class="text-[15px] text-[#27272A] leading-relaxed">' + formatRichText(d.d1.positiveText) + '</p>' +
+          '</article>' +
+          '<article class="editorial-card rounded-2xl p-6 border-t-4 border-t-[#C2410C]">' +
+            '<div class="flex items-center gap-2 font-display font-bold text-lg text-[#C2410C] mb-2">' +
+              '<i data-lucide="alert-triangle" class="w-5 h-5"></i>' +
+              escapeHtml(d.d1.criticalTitle) +
+            '</div>' +
+            '<p class="text-[15px] text-[#27272A] leading-relaxed">' + formatRichText(d.d1.criticalText) + '</p>' +
+          '</article>' +
+        '</div>' +
+      '</div>' +
+
+      '<!-- D.2 Empat Dampak Sosial Utama -->' +
+      '<div class="space-y-4">' +
+        '<h3 class="font-display text-2xl font-bold text-[#18181B]">' + escapeHtml(d.d2.title) + '</h3>' +
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">' + d2CardsHtml + '</div>' +
+      '</div>' +
+
+      '<!-- D.3 Lima Isu Etika Paling Menonjol -->' +
+      '<div class="space-y-4">' +
+        '<h3 class="font-display text-2xl font-bold text-[#18181B]">' + escapeHtml(d.d3.title) + '</h3>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' + d3CardsHtml + '</div>' +
+      '</div>' +
+
+      '<!-- D.4 Pihak yang Diuntungkan vs Dirugikan -->' +
+      '<div class="space-y-4">' +
+        '<h3 class="font-display text-2xl font-bold text-[#18181B]">' + escapeHtml(d.d4.title) + '</h3>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-5">' +
+          '<div class="editorial-card rounded-2xl p-6 space-y-3">' +
+            '<div class="flex items-center gap-2 font-display font-bold text-lg text-[#166534]">' +
+              '<i data-lucide="trending-up" class="w-5 h-5"></i> Diuntungkan' +
+            '</div>' +
+            beneficiariesHtml +
+          '</div>' +
+          '<div class="editorial-card rounded-2xl p-6 space-y-3">' +
+            '<div class="flex items-center gap-2 font-display font-bold text-lg text-[#991B1B]">' +
+              '<i data-lucide="trending-down" class="w-5 h-5"></i> Dirugikan' +
+            '</div>' +
+            harmedHtml +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------------
+     12. RENDER BAGIAN E: FAKTA VS FIKSI (7 PERBANDINGAN + FILTER STATUS)
+     ------------------------------------------------------------------------ */
+  function renderSectionE() {
+    const container = document.getElementById('section-e-container');
+    const items = DATA.sectionE.items;
+    const filtered = STATE.filterE === 'Semua'
+      ? items
+      : items.filter(function (item) { return item.status === STATE.filterE; });
+
+    const counts = {
+      Semua: items.length,
+      'Sudah Ada': items.filter(function (i) { return i.status === 'Sudah Ada'; }).length,
+      Sebagian: items.filter(function (i) { return i.status === 'Sebagian'; }).length,
+      'Belum Realistis': items.filter(function (i) { return i.status === 'Belum Realistis'; }).length
+    };
+
+    const tabsHtml = DATA.sectionE.filters
+      .map(function (st) {
+        const active = STATE.filterE === st ? ' is-active' : '';
+        return (
+          '<button type="button" class="filter-pill' + active + '" data-filter-e="' + escapeHtml(st) + '">' +
+            escapeHtml(st) + ' (' + counts[st] + ')' +
+          '</button>'
+        );
+      })
+      .join('');
+
+    const cardsHtml = filtered
+      .map(function (item) {
+        let badgeClass = 'badge-sudah-ada';
+        let iconName = 'check-circle-2';
+        if (item.status === 'Sebagian') {
+          badgeClass = 'badge-sebagian';
+          iconName = 'clock';
+        } else if (item.status === 'Belum Realistis') {
+          badgeClass = 'badge-belum';
+          iconName = 'flask-conical';
+        }
+
+        return (
+          '<article class="editorial-card editorial-card-hover rounded-2xl p-5 sm:p-6 flex flex-col gap-3.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-mono-tech text-xs font-bold text-[#C2410C]">ITEM ' + escapeHtml(item.no) + '</span>' +
+              '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ' + badgeClass + '">' +
+                '<i data-lucide="' + iconName + '" class="w-3.5 h-3.5"></i>' +
+                escapeHtml(item.status) +
+              '</span>' +
+            '</div>' +
+
+            '<h3 class="font-display text-lg font-bold text-[#18181B] leading-snug">' + formatRichText(item.tech) + '</h3>' +
+
+            '<p class="text-[14.5px] text-[#27272A] leading-relaxed flex-1">' +
+              '<strong class="text-[#18181B]">Contoh / Kondisi Nyata:</strong> ' +
+              formatRichText(item.example) +
+            '</p>' +
+
+            '<div class="pt-3 border-t border-[#EFE7DA] font-mono-tech text-[11px] text-[#0E7490]">' +
+              'Ref: ' + escapeHtml(item.ref) +
+            '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    container.innerHTML =
+      '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFDF9] border border-[#E4D7C5] rounded-2xl p-4">' +
+        '<div class="flex flex-wrap items-center gap-2">' + tabsHtml + '</div>' +
+        '<div class="font-mono-tech text-[11px] text-[#52525B]">' +
+          'Menampilkan <strong class="text-[#18181B]">' + filtered.length + '</strong> dari 7 perbandingan' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 gap-5">' + cardsHtml + '</div>';
+
+    container.querySelectorAll('[data-filter-e]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        STATE.filterE = btn.getAttribute('data-filter-e');
+        renderSectionE();
+        safeCreateIcons();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     13. RENDER BAGIAN H: KESIMPULAN + KUTIPAN IKONIK FREYSA
+     ------------------------------------------------------------------------ */
+  function renderSectionH() {
+    const h = DATA.sectionH;
+    const parasHtml = h.paragraphs
+      .map(function (p) {
+        return (
+          '<article class="editorial-card rounded-2xl p-6 sm:p-7">' +
+            '<div class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-[#C2410C] mb-2">' +
+              escapeHtml(p.label) +
+            '</div>' +
+            '<p class="text-[15.5px] sm:text-base text-[#27272A] leading-[1.75]">' +
+              formatRichText(p.text) +
+            '</p>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    const quoteHtml =
+      '<blockquote class="relative overflow-hidden rounded-2xl bg-[#18181B] text-[#FFFDF9] p-7 sm:p-10 border border-[#C2410C]/40 shadow-xl">' +
+        '<div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-[#C2410C] via-[#D97706] to-[#0E7490]"></div>' +
+        '<div class="font-mono-tech text-[11px] uppercase tracking-widest text-amber-300 mb-3 flex items-center gap-2">' +
+          '<i data-lucide="quote" class="w-4 h-4"></i> Kutipan Ikonik' +
+        '</div>' +
+        '<p class="font-display text-2xl sm:text-3xl font-bold leading-snug tracking-tight text-[#FFFDF9]">' +
+          '“' + escapeHtml(h.quote.text) + '”' +
+        '</p>' +
+        '<footer class="mt-4 font-mono-tech text-xs sm:text-sm text-[#D6D3D1]">' +
+          '— <strong class="text-amber-300">' + escapeHtml(h.quote.author) + '</strong>, ' + formatRichText(h.quote.source) +
+        '</footer>' +
+      '</blockquote>';
+
+    document.getElementById('section-h-container').innerHTML =
+      '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">' + parasHtml + '</div>' +
+      quoteHtml;
+  }
+
+  /* ------------------------------------------------------------------------
+     14. RENDER BAGIAN I: DAFTAR PUSTAKA (APA 7 HANGING INDENT)
+     ------------------------------------------------------------------------ */
+  function renderSectionI() {
+    const refsHtml = DATA.sectionI.references
+      .map(function (ref) {
+        const linkPart = ref.url
+          ? ' <a href="' + escapeHtml(ref.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(ref.url) + '</a>'
+          : '';
+        return (
+          '<li class="apa-ref text-[15px] py-2.5 border-b border-[#EFE7DA] last:border-b-0">' +
+            formatRichText(ref.text) + linkPart +
+          '</li>'
+        );
+      })
+      .join('');
+
+    document.getElementById('section-i-container').innerHTML =
+      '<div class="circuit-frame rounded-2xl p-6 sm:p-9">' +
+        '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-5 border-b border-[#E4D7C5]">' +
+          '<div>' +
+            '<div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#C2410C] font-semibold">Referensi Ilmiah &amp; Regulasi</div>' +
+            '<h2 id="heading-i" class="font-display text-2xl sm:text-3xl font-bold text-[#18181B] mt-0.5">I. Daftar Pustaka</h2>' +
+          '</div>' +
+          '<span class="px-3 py-1 rounded-full bg-[#18181B] text-[#FFFDF9] font-mono-tech text-[11px] self-start sm:self-center">' +
+            'Format APA 7 • 6 Sumber' +
+          '</span>' +
+        '</div>' +
+        '<ol class="list-none space-y-1">' + refsHtml + '</ol>' +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------------
+     15. GLOBAL EVENT DELEGATION, SCROLLSPY, PROGRESS BAR & SMOOTH SCROLL
+     ------------------------------------------------------------------------ */
+  function initGlobalInteractions() {
+    // Delegasi tombol Mute/Unmute & Perbesar (Modal)
+    document.addEventListener('click', function (ev) {
+      const muteBtn = ev.target.closest('[data-action="toggle-mute"]');
+      if (muteBtn) {
+        const videoId = muteBtn.getAttribute('data-target');
+        const video = document.getElementById(videoId);
+        if (video) {
+          video.muted = !video.muted;
+          const isUnmuted = !video.muted;
+          muteBtn.classList.toggle('is-unmuted', isUnmuted);
+          const icon = muteBtn.querySelector('.mute-icon');
+          const label = muteBtn.querySelector('.mute-label');
+          if (icon) icon.setAttribute('data-lucide', isUnmuted ? 'volume-2' : 'volume-x');
+          if (label) label.textContent = isUnmuted ? 'Suara' : 'Mute';
+          if (isUnmuted && video.paused) {
+            const p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+          safeCreateIcons();
+        }
+        return;
+      }
+
+      const modalBtn = ev.target.closest('[data-action="open-modal"]');
+      if (modalBtn) {
+        openVideoModal(modalBtn.getAttribute('data-clip-id'));
+        return;
+      }
+
+      // Smooth scroll aman untuk iframe Google Apps Script
+      const scrollLink = ev.target.closest('a[data-scroll]');
+      if (scrollLink) {
+        const href = scrollLink.getAttribute('href');
+        if (href && href.charAt(0) === '#') {
+          const target = document.querySelector(href);
+          if (target) {
+            ev.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Tutup menu mobile bila sedang terbuka
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+              mobileMenu.classList.add('hidden');
+              if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+            }
+          }
+        }
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', function () {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+    }
+
+    // Tutup Modal
+    const modal = document.getElementById('video-modal');
+    const closeBtn = document.getElementById('modal-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
+    if (modal) {
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeVideoModal();
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && STATE.modalOpen) closeVideoModal();
+    });
+
+    // Progress bar & Active nav scrollspy
+    const progressEl = document.getElementById('reading-progress');
+    const navLinks = Array.from(document.querySelectorAll('header .nav-link'));
+    const sections = navLinks
+      .map(function (link) {
+        const id = link.getAttribute('href');
+        return { link: link, el: id ? document.querySelector(id) : null };
+      })
+      .filter(function (entry) { return entry.el; });
+
+    function onScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (progressEl) progressEl.style.width = pct.toFixed(1) + '%';
+
+      let activeLink = null;
+      const probe = scrollTop + 140;
+      sections.forEach(function (entry) {
+        if (entry.el.offsetTop <= probe) {
+          activeLink = entry.link;
+        }
+      });
+      navLinks.forEach(function (link) {
+        link.classList.toggle('active', link === activeLink);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ------------------------------------------------------------------------
+     16. BOOTSTRAP MICROSITE
+     ------------------------------------------------------------------------ */
+  function init() {
+    renderHero();
+    renderToc();
+    renderFilmIdentity();
+
+    document.getElementById('divider-a').innerHTML = renderDivider('A', 'heading-a');
+    document.getElementById('divider-b').innerHTML = renderDivider('B', 'heading-b');
+    document.getElementById('divider-c').innerHTML = renderDivider('C', 'heading-c');
+    document.getElementById('divider-d').innerHTML = renderDivider('D', 'heading-d');
+    document.getElementById('divider-e').innerHTML = renderDivider('E', 'heading-e');
+    document.getElementById('divider-h').innerHTML = renderDivider('H', 'heading-h');
+
+    renderSectionA();
+    renderSectionB();
+    renderSectionC();
+    renderSectionD();
+    renderSectionE();
+    renderSectionH();
+    renderSectionI();
+
+    bindImageFallbacks(document);
+    bindVideoPlayersAndObserver(document);
+    initGlobalInteractions();
+    safeCreateIcons();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
